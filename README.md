@@ -1,12 +1,18 @@
-# The Letter 2027 — LDR Digital Gift & Studio
+# The Letter 2027 — Studio & Kado Digital Romantis (Immersive Edition)
 
-Paket proyek kado digital romantis (amplop segel lilin, puzzle 3x3 beranimasi, surat cinta panjang, polaroid gosok, countdown reuni LDR 10–11 Januari 2027 dengan pesawat real-time, buket cat air Lily Casablanca Pink, dan audio *wave to earth — love.* AAC 112kbps pada volume 45%).
+Paket proyek modular siap unggah ke **GitHub Pages** (`https://dummyhan-wishlist.github.io/For-the-one-and-Only/`).
 
-## Isi Proyek
-- `index.html` — Halaman utama Studio Editor & Preview Pasangan (siap edit di VS Code atau langsung deploy ke GitHub Pages).
-- `assets/` — Seluruh gambar bunga cat air, bungkus buket 2-lapis, foto kenangan, dan audio `bg_love.m4a` (112kbps jernih).
+## Isi Paket
+- `index.html` — Aplikasi lengkap Studio + Halaman Penerima (responsif HP & desktop)
+- `assets/` — 16 tangkai bunga cat air transparan (12 bunga utama + 4 daun/pengisi), 3 bungkus buket 2-lapis, 3 foto kenangan, dan audio latar `wave to earth — love.` (112kbps AAC)
 
-## Cara Pakai & Deploy ke GitHub Pages
-1. Ekstrak ZIP ini, lalu buka `index.html` di browser (atau edit kodenya di VS Code).
-2. Atur buket, surat, foto, dan tanggal pertemuan di tab **Studio**.
-3. Upload folder proyek (`index.html` + folder `assets/`) ke repo GitHub kamu, aktifkan **Settings → Pages → Branch: main**, lalu buat & unduh Kartu QR PNG dari tombol **QR Kado**.
+## Pembaruan Terbaru
+1. **Studio Buket 4 Langkah (Adaptasi DigiBouquet + Kontrol Pro)**: `1. Bunga` → `2. Daun` → `3. Bungkus` (termasuk 5 gaya Kartu Buket Mini *Tap to Expand*) → `4. Atur` (drag bebas, Putar, Ukuran, Mirror, Layer, Duplikat, Undo).
+2. **12 Bunga Utama Populer**: Lily Casablanca Pink, Lily Putih, Mawar Pink, Peony Peach, Tulip Pink, Hydrangea, Mawar Merah, Bunga Matahari, Anggrek Putih, Anyelir Pink, Calla Lily, dan Gerbera Coral.
+3. **Validasi Anti-Tumpuk**: Klik kartu untuk pilih/batal pilih, kontrol `− / +` (maks. 4 tangkai/jenis, 14 total), dan penempatan kipas otomatis.
+4. **Tampilan Immersive**: Vignette cahaya lilin, partikel cahaya emas (*starlight motes*), ornamen sudut emas, bayangan 3D antar tangkai bunga, percikan emas (*sparkle burst*), dan segel lilin berdenyut.
+5. **Mode LDR & Non-LDR**: Toggle khusus LDR (stempel Air Mail, pesawat real-time, countdown 10 & 11 Januari 2027) atau Non-LDR klasik, serta Scrapbook Polaroid dengan posisi fokus & filter film.
+
+## Cara Deploy ke GitHub Pages
+1. Ekstrak ZIP ini, lalu upload `index.html` dan folder `assets/` ke repository `For-the-one-and-Only` (branch `main`).
+2. Buka `https://dummyhan-wishlist.github.io/For-the-one-and-Only/` untuk mode Studio, atau bagikan `https://dummyhan-wishlist.github.io/For-the-one-and-Only/#kado` (atau via QR Kado) untuk pasangan.
