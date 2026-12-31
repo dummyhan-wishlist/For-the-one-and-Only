@@ -88,19 +88,40 @@
       0%, 100% { transform: translate3d(0, 0, 0) scale(0.95); opacity: 0.35; }
       50% { transform: translate3d(0, -18px, 0) scale(1.08); opacity: 0.72; }
     }
-    .falling-flower {
+    .falling-flower, .falling-petal {
       position: absolute;
-      top: -64px;
-      opacity: 0.62;
+      top: -72px;
       will-change: transform;
-      animation: petalFall linear infinite;
+      pointer-events: none;
+      animation: petalSwayFall linear infinite;
     }
-    @keyframes petalFall {
-      0% { transform: translate3d(0, -60px, 0) rotate(0deg); }
-      100% { transform: translate3d(var(--dx, 32px), 108dvh, 0) rotate(var(--rot, 240deg)); }
+    .falling-flower {
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(18, 4, 8, 0.28));
+    }
+    .falling-petal {
+      display: block;
+      filter: drop-shadow(0 4px 7px rgba(14, 2, 6, 0.42));
+    }
+    @keyframes petalSwayFall {
+      0% {
+        transform: translate3d(0, -70px, 0) rotate(0deg);
+      }
+      25% {
+        transform: translate3d(var(--sx1, 22px), 24dvh, 0) rotate(var(--r1, 65deg));
+      }
+      50% {
+        transform: translate3d(var(--sx2, -16px), 52dvh, 0) rotate(var(--r2, 135deg));
+      }
+      75% {
+        transform: translate3d(var(--sx3, 28px), 80dvh, 0) rotate(var(--r3, 210deg));
+      }
+      100% {
+        transform: translate3d(var(--dx, 14px), 110dvh, 0) rotate(var(--rot, 290deg));
+      }
     }
     @media (prefers-reduced-motion: reduce) {
-      .falling-flower, .bokeh-orb { animation: none; }
+      .falling-flower, .falling-petal, .bokeh-orb { animation: none; }
     }
 
     /* Top Bar */
@@ -1775,14 +1796,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.85),
         inset 0 0 28px rgba(184, 138, 86, 0.12);
     }
-    .stationery-card::after {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border-radius: 13px;
-      border: 1px solid rgba(217, 178, 115, 0.18);
-      pointer-events: none;
-    }
+
     /* Delicate gold corner ornaments on stationery cards */
     .card-ornament {
       position: absolute;
@@ -1903,6 +1917,182 @@
       .star-mote, .wax-seal, .bouquet-box.is-finale .bouquet-stem, .bq-sparkle { animation: none !important; }
     }
 
+
+    /* === CLEAN PRO EDITORIAL LETTER & THEME STUDIO === */
+    .letter-ed-wrap {
+      align-items: stretch !important;
+      gap: 16px !important;
+    }
+    .letter-ed-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ed-card-box {
+      background: #fffdfa !important;
+      border: 1px solid rgba(127, 78, 88, 0.13) !important;
+      border-radius: 16px !important;
+      padding: 16px 18px !important;
+      box-shadow: 0 4px 16px rgba(63, 18, 30, 0.045);
+      text-align: left;
+    }
+    .ed-card-box.ed-letter-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .ed-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(127, 78, 88, 0.09);
+    }
+    .ed-sec-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sub);
+    }
+    .ed-sec-meta {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--rose-deep);
+      background: rgba(184, 66, 98, 0.08);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .theme-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .theme-swatch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 9px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(127, 78, 88, 0.16);
+      background: #fff;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+    }
+    .theme-swatch-btn:hover {
+      border-color: rgba(184, 66, 98, 0.45);
+      transform: translateY(-1px);
+    }
+    .theme-swatch-btn.active {
+      border-color: var(--rose-deep);
+      background: rgba(184, 66, 98, 0.045);
+      box-shadow: 0 3px 10px rgba(184, 66, 98, 0.13);
+    }
+    .theme-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(231, 197, 135, 0.9);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.35);
+    }
+    .seg-track {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: rgba(63, 18, 30, 0.065);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .seg-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--sub);
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(184, 66, 98, 0.25);
+    }
+    .music-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(63, 18, 30, 0.035);
+      border: 1px solid rgba(127, 78, 88, 0.11);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .music-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e7c587 0%, #c99a56 100%);
+      color: #2b0b12;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .field-input, .field-textarea {
+      border-radius: 11px !important;
+      border: 1px solid rgba(127, 78, 88, 0.2) !important;
+      background: #fffcf8 !important;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .field-input:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--rose-deep) !important;
+      background: #fff !important;
+      box-shadow: 0 0 0 3px rgba(184, 66, 98, 0.12);
+    }
+    .ed-letter-textarea {
+      flex: 1;
+      min-height: 235px;
+      resize: none !important;
+      line-height: 1.65 !important;
+      padding: 12px 14px !important;
+      font-size: 13px !important;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(184, 66, 98, 0.28) transparent;
+    }
+    .ed-letter-textarea::-webkit-scrollbar { width: 6px; }
+    .ed-letter-textarea::-webkit-scrollbar-track { background: transparent; }
+    .ed-letter-textarea::-webkit-scrollbar-thumb {
+      background: rgba(184, 66, 98, 0.26);
+      border-radius: 999px;
+    }
+    .ed-ps-textarea {
+      resize: none !important;
+      min-height: 54px;
+      line-height: 1.45 !important;
+      padding: 9px 12px !important;
+      font-size: 12.5px !important;
+    }
+    .studio-footer-bar {
+      margin-top: 16px !important;
+      padding-top: 14px;
+      border-top: 1px solid rgba(127, 78, 88, 0.11);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1966,18 +2156,26 @@
     </div>
   </div>
 
-  <!-- QR & Export Gift Modal -->
+  <!-- QR & Save Personal Settings Modal -->
   <div id="qrModal" class="overlay">
-    <div class="modal-box">
+    <div class="modal-box" style="max-height:90dvh;overflow-y:auto;">
       <button id="closeQrBtn" type="button" class="pill-btn pill-ghost-light" style="position:absolute;top:10px;right:10px;padding:5px 10px;">&times;</button>
-      <h3 class="card-title" style="font-size:25px;">Kartu QR untuk Pasangan ♡</h3>
-      <p class="card-sub" style="margin-bottom:8px;">Kirim kartu QR ini ke WhatsApp pasanganmu. Pasangan hanya melihat kado (tidak bisa menggeser bunga atau membuka editor).</p>
+      <h3 class="card-title" style="font-size:24px;">Simpan Settingan &amp; QR Kado ♡</h3>
+      <p class="card-sub" style="margin-bottom:8px;">Tanam settinganmu permanen agar saat di-scan di HP mana pun hasilnya <strong>100% sama</strong> tanpa tergantung cookie browser.</p>
 
       <div class="qr-card-preview">
-        <div class="font-script" style="font-size:28px;color:#e7c587;line-height:1;">For You, My Love</div>
+        <div class="font-script" style="font-size:26px;color:#e7c587;line-height:1;">For You, My Love</div>
         <div id="qrRecipientLabel" style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.8;margin-top:2px;"></div>
         <div class="qr-inner-box"><div id="qrContainer"></div></div>
-        <div style="font-size:11px;opacity:0.78;">Scan QR untuk membuka amplop &amp; buketmu ♡</div>
+        <div id="qrModeHint" style="font-size:10.5px;opacity:0.82;">Scan QR untuk membuka amplop &amp; buketmu ♡</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;">
+        <button id="qrModeInstantBtn" type="button" class="pill-btn pill-rose" style="padding:7px 8px;font-size:11px;">Link Instan (+Settingan)</button>
+        <button id="qrModeStaticBtn" type="button" class="pill-btn pill-ghost-light" style="padding:7px 8px;font-size:11px;">Link Pendek (#kado)</button>
+      </div>
+      <div id="qrModeDesc" style="font-size:10.5px;color:var(--sub);margin-bottom:8px;line-height:1.4;text-align:left;background:rgba(63,18,30,0.05);padding:7px 9px;border-radius:10px;">
+        <strong>Link Instan:</strong> Membawa buket, bungkus, kartu mini, tema, LDR &amp; surat langsung di dalam URL/QR—langsung sama di HP lain tanpa upload ulang! (Jika mengganti foto sendiri, tetap unduh &amp; upload <strong>index.html</strong> di bawah).
       </div>
 
       <div class="grid-2" style="margin-bottom:6px;">
@@ -1991,16 +2189,28 @@
         </div>
       </div>
 
-      <label class="field-lbl" for="qrCustomUrl" style="margin-top:2px;">Link GitHub Pages / Hosting:</label>
-      <input id="qrCustomUrl" type="url" class="field-input" value="https://dummyhan-wishlist.github.io/For-the-one-and-Only/#kado" placeholder="https://username.github.io/kado-2027/#kado" style="padding:6px 8px;font-size:12px;" />
+      <label class="field-lbl" for="qrCustomUrl" style="margin-top:2px;">Base Link GitHub Pages / Hosting:</label>
+      <input id="qrCustomUrl" type="url" class="field-input" value="https://dummyhan-wishlist.github.io/For-the-one-and-Only/" placeholder="https://username.github.io/kado-2027/" style="padding:6px 8px;font-size:12px;" />
 
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
-        <button id="downloadQrBtn" type="button" class="pill-btn pill-gold" style="width:100%;padding:10px;">Download Kartu QR (PNG)</button>
-        <button id="downloadHtmlBtn" type="button" class="pill-btn pill-rose" style="width:100%;padding:10px;">Download index.html Khusus Pasangan</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;">
+        <button id="downloadQrBtn" type="button" class="pill-btn pill-gold" style="padding:9px 8px;font-size:11.5px;">Download QR (PNG)</button>
+        <button id="copyGiftLinkBtn" type="button" class="pill-btn pill-ghost-light" style="padding:9px 8px;font-size:11.5px;">📋 Salin Link Kado</button>
       </div>
-      <p style="font-size:11px;color:var(--sub);margin:8px 0 0;line-height:1.4;">
-        Isi username &amp; nama repo GitHub di atas agar QR otomatis mengarah ke GitHub Pages-mu, lalu upload file <strong>index.html</strong> ke repo tersebut.
-      </p>
+
+      <div style="border-top:1px dashed rgba(127,78,88,0.22);margin:12px 0 8px;padding-top:10px;text-align:left;">
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:6px;">Simpan Permanen (Termasuk Foto Upload &amp; Semua Settingan)</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <button id="downloadHtmlBtn" type="button" class="pill-btn pill-rose" style="width:100%;padding:9px 10px;font-size:11.5px;">🎁 Download index.html Final (Terkunci untuk Pasangan)</button>
+          <button id="downloadStudioHtmlBtn" type="button" class="pill-btn pill-ghost-light" style="width:100%;padding:9px 10px;font-size:11.5px;">✨ Download index.html (Studio + Settingan Ku Permanen)</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px;">
+          <button id="exportJsonBtn" type="button" class="pill-btn pill-ghost-light" style="padding:8px;font-size:11px;">💾 Simpan Backup (.json)</button>
+          <label class="pill-btn pill-ghost-light" style="padding:8px;font-size:11px;cursor:pointer;margin:0;">
+            📂 Muat Backup (.json)
+            <input id="importJsonInp" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2033,12 +2243,14 @@
     const RECIPIENT_LOCKED = false;
 
     const FALLING_ASSETS = [
-      "https://formyoneandonlylove.lovable.app/__l5e/assets-v1/9da2b9b1-ee45-4dfb-821d-65b73f0fb9fc/flower1.png",
-      "https://formyoneandonlylove.lovable.app/__l5e/assets-v1/0aa3f6f1-fe73-4d31-aaa9-ed8e2bee0ce9/flower2.png",
-      "https://formyoneandonlylove.lovable.app/__l5e/assets-v1/dc4b6aaa-ef2f-4782-899a-49bd7094cb79/flower3.png",
-      "https://formyoneandonlylove.lovable.app/__l5e/assets-v1/a5198c0d-0879-425b-a199-96c9362f2179/flower4.png",
-      "https://formyoneandonlylove.lovable.app/__l5e/assets-v1/ef14ea4f-d142-4a67-9fa4-ca9a8e16c64d/flower5.png",
-      "https://formyoneandonlylove.lovable.app/__l5e/assets-v1/b965f5a3-448e-4024-855f-a44593c8afff/flower6.png"
+      "assets/head_redrose.png",
+      "assets/head_casablanca.png",
+      "assets/head_peony.png",
+      "assets/head_sunflower.png",
+      "assets/head_carnation.png",
+      "assets/head_gerbera.png",
+      "assets/head_hydrangea.png",
+      "assets/head_pinkrose.png"
     ];
 
     const DEFAULT_BG_AUDIO = "assets/bg_love.m4a";
@@ -2260,11 +2472,45 @@
 
     const STORE_KEY = "romantic_letter_studio_v11";
 
+    function unpackGiftHash(hashStr) {
+      const b64 = hashStr.replace(/-/g, "+").replace(/_/g, "/");
+      const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+      const obj = JSON.parse(decodeURIComponent(escape(atob(b64 + pad))));
+      if (obj && obj._c === 1) {
+        return {
+          theme: obj.t,
+          wrapperStyle: obj.w,
+          bouquetCardStyle: obj.cs,
+          bouquetNote: obj.bn,
+          ldrMode: obj.lm !== 0,
+          startDate: obj.sd,
+          recipient: obj.r,
+          sender: obj.s,
+          meetDate: obj.md,
+          meetLabel: obj.ml,
+          letterTitle: obj.lt,
+          letterBody: obj.lb,
+          psNote: obj.ps,
+          bouquet: (obj.b || []).map((a, i) => ({
+            uid: 100 + i,
+            flowerId: a[0],
+            x: a[1],
+            y: a[2],
+            rot: a[3],
+            scale: a[4],
+            z: a[5],
+            flipX: !!a[6]
+          }))
+        };
+      }
+      return obj;
+    }
+
     function loadData() {
       if (RECIPIENT_LOCKED) return JSON.parse(JSON.stringify(DEFAULT_DATA));
       try {
         if (location.hash.startsWith("#gift=")) {
-          const decoded = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));
+          const decoded = unpackGiftHash(location.hash.slice(6));
           return { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...decoded };
         }
         const raw = localStorage.getItem(STORE_KEY);
@@ -2523,21 +2769,30 @@
         mote.style.animationDelay = `${-i * 0.7}s`;
         layer.appendChild(mote);
       }
-      // 6 lightweight falling flowers
-      for (let i = 0; i < 6; i++) {
+      // 10 crisp varied watercolor flower heads (full blooms, ZERO stems)
+      for (let i = 0; i < 10; i++) {
         const img = document.createElement("img");
-        img.src = FALLING_ASSETS[i];
+        img.src = FALLING_ASSETS[i % FALLING_ASSETS.length];
         img.alt = "";
         img.loading = "lazy";
         img.decoding = "async";
         img.className = "falling-flower";
-        img.style.width = `${24 + (i % 3) * 8}px`;
-        img.style.left = `${8 + i * 16}%`;
-        img.style.animationDuration = `${17 + i * 2.2}s`;
-        img.style.animationDelay = `${-i * 3.1}s`;
-        img.style.setProperty("--dx", `${(i % 2 === 0 ? 1 : -1) * 34}px`);
-        img.style.setProperty("--rot", `${(i % 2 === 0 ? 1 : -1) * 230}deg`);
-        img.onerror = () => { img.style.display = "none"; };
+        const dir = i % 2 === 0 ? 1 : -1;
+        const sz = 28 + (i % 4) * 5; // 28px..43px crisp full flower heads
+        img.style.width = `${sz}px`;
+        img.style.height = "auto";
+        img.style.opacity = `${(0.68 + (i % 3) * 0.09).toFixed(2)}`;
+        img.style.left = `${5 + ((i * 9.6 + (i % 3) * 2.5) % 89)}%`;
+        img.style.animationDuration = `${15 + (i % 4) * 2.8}s`;
+        img.style.animationDelay = `${-(i * 2.4 + 0.7)}s`;
+        img.style.setProperty("--sx1", `${dir * (20 + (i % 3) * 10)}px`);
+        img.style.setProperty("--sx2", `${-dir * (16 + (i % 2) * 12)}px`);
+        img.style.setProperty("--sx3", `${dir * (24 + (i % 3) * 9)}px`);
+        img.style.setProperty("--dx", `${dir * (12 + (i % 3) * 10)}px`);
+        img.style.setProperty("--r1", `${dir * (55 + i * 9)}deg`);
+        img.style.setProperty("--r2", `${dir * (135 + i * 11)}deg`);
+        img.style.setProperty("--r3", `${dir * (220 + i * 9)}deg`);
+        img.style.setProperty("--rot", `${dir * (300 + i * 14)}deg`);
         layer.appendChild(img);
       }
     }
@@ -3061,64 +3316,93 @@
           </div>
         `;
       } else if (tab === "letter") {
+        const wordCnt = (state.data.letterBody || "").trim() ? (state.data.letterBody || "").trim().split(/\s+/).length : 0;
         tabBody = `
           <div class="letter-ed-wrap">
             <div class="letter-ed-col">
               <div class="ed-card-box">
-                <span class="field-lbl" style="margin-top:0;">Suasana Romantis</span>
-                <div class="grid-3">
-                  <button type="button" data-th="burgundy" class="pill-btn" style="background:#43101d;color:#fbf2e6;border:2px solid ${state.data.theme === "burgundy" ? "#e7c587" : "transparent"};font-size:11.5px;padding:9px 8px;">Burgundy</button>
-                  <button type="button" data-th="dusk" class="pill-btn" style="background:#6e3632;color:#fcf4ea;border:2px solid ${state.data.theme === "dusk" ? "#e7c587" : "transparent"};font-size:11.5px;padding:9px 8px;">Senja</button>
-                  <button type="button" data-th="lavender" class="pill-btn" style="background:#3a285c;color:#faf6fd;border:2px solid ${state.data.theme === "lavender" ? "#e7c587" : "transparent"};font-size:11.5px;padding:9px 8px;">Lavender</button>
+                <div class="ed-sec-head">
+                  <span class="ed-sec-title">Tema &amp; Identitas</span>
+                  <span class="ed-sec-meta">${state.data.theme === "dusk" ? "Senja" : state.data.theme === "lavender" ? "Lavender" : "Burgundy"}</span>
                 </div>
-                <div class="grid-2" style="margin-top:6px;">
+                <div class="theme-swatch-grid">
+                  <button type="button" data-th="burgundy" class="theme-swatch-btn ${state.data.theme === "burgundy" ? "active" : ""}">
+                    <span class="theme-dot" style="background:linear-gradient(135deg,#691d30,#2a0812);"></span>
+                    <span>Burgundy</span>
+                  </button>
+                  <button type="button" data-th="dusk" class="theme-swatch-btn ${state.data.theme === "dusk" ? "active" : ""}">
+                    <span class="theme-dot" style="background:linear-gradient(135deg,#8a4840,#3c1a18);"></span>
+                    <span>Senja</span>
+                  </button>
+                  <button type="button" data-th="lavender" class="theme-swatch-btn ${state.data.theme === "lavender" ? "active" : ""}">
+                    <span class="theme-dot" style="background:linear-gradient(135deg,#5a3e87,#221538);"></span>
+                    <span>Lavender</span>
+                  </button>
+                </div>
+                <div class="grid-2" style="margin-top:4px;">
                   <div><label class="field-lbl" for="edRec">Untuk</label><input id="edRec" class="field-input" value="${esc(state.data.recipient)}" /></div>
                   <div><label class="field-lbl" for="edSen">Dari</label><input id="edSen" class="field-input" value="${esc(state.data.sender)}" /></div>
                 </div>
               </div>
 
               <div class="ed-card-box">
-                <div style="font-size:12px;font-weight:700;color:var(--ink);">Mode Hubungan</div>
-                <div style="font-size:11px;color:var(--sub);margin-top:3px;line-height:1.4;">${state.data.ldrMode !== false ? "Mode LDR aktif (stempel Air Mail, pesawat &amp; countdown)" : "Mode Klasik (hitung durasi bersama tanpa ornamen LDR)"}</div>
-                <div class="grid-2" style="margin-top:10px;">
-                  <button type="button" data-ldr="on" class="pill-btn ${state.data.ldrMode !== false ? "pill-rose" : "pill-ghost-light"}" style="padding:8px;font-size:11.5px;">Mode LDR</button>
-                  <button type="button" data-ldr="off" class="pill-btn ${state.data.ldrMode === false ? "pill-rose" : "pill-ghost-light"}" style="padding:8px;font-size:11.5px;">Non-LDR (Klasik)</button>
+                <div class="ed-sec-head">
+                  <span class="ed-sec-title">Mode Hubungan</span>
+                  <span class="ed-sec-meta">${state.data.ldrMode !== false ? "LDR Aktif" : "Klasik"}</span>
                 </div>
+                <div class="seg-track">
+                  <button type="button" data-ldr="on" class="seg-btn ${state.data.ldrMode !== false ? "active" : ""}">Mode LDR</button>
+                  <button type="button" data-ldr="off" class="seg-btn ${state.data.ldrMode === false ? "active" : ""}">Non-LDR (Klasik)</button>
+                </div>
+                <div style="font-size:11px;color:var(--sub);margin-bottom:8px;line-height:1.4;">${state.data.ldrMode !== false ? "Menampilkan stempel Air Mail, animasi pesawat &amp; countdown hari bertemu." : "Menampilkan hitungan durasi bersama tanpa ornamen LDR."}</div>
                 ${
                   state.data.ldrMode !== false
-                    ? `<div class="grid-2" style="margin-top:6px;">
-                        <div><label class="field-lbl" for="edDate">Tanggal Bertemu (LDR)</label><input id="edDate" type="date" class="field-input" value="${esc(state.data.meetDate || "2027-01-10")}" /></div>
-                        <div><label class="field-lbl" for="edMeetLbl">Label Pertemuan</label><input id="edMeetLbl" class="field-input" value="${esc(state.data.meetLabel || "10 & 11 Januari 2027")}" /></div>
+                    ? `<div class="grid-2">
+                        <div><label class="field-lbl" for="edDate" style="margin-top:2px;">Tanggal Bertemu</label><input id="edDate" type="date" class="field-input" value="${esc(state.data.meetDate || "2027-01-10")}" /></div>
+                        <div><label class="field-lbl" for="edMeetLbl" style="margin-top:2px;">Label Pertemuan</label><input id="edMeetLbl" class="field-input" value="${esc(state.data.meetLabel || "10 & 11 Januari 2027")}" /></div>
                       </div>`
-                    : `<div style="margin-top:6px;"><label class="field-lbl" for="edStartDate">Tanggal Mulai Bersama</label><input id="edStartDate" type="date" class="field-input" value="${esc(state.data.startDate || "2025-01-01")}" /></div>`
+                    : `<div><label class="field-lbl" for="edStartDate" style="margin-top:2px;">Tanggal Mulai Bersama</label><input id="edStartDate" type="date" class="field-input" value="${esc(state.data.startDate || "2025-01-01")}" /></div>`
                 }
               </div>
 
               <div class="ed-card-box">
-                <div style="font-size:12px;font-weight:700;color:var(--ink);">Musik Latar (Volume 45%)</div>
-                <div style="font-size:11.5px;color:var(--sub);margin:4px 0 10px;">
-                  ${state.data.customAudio ? `File kustom: <strong>${esc(state.data.customAudioName || "Audio MP3")}</strong>` : "Lagu aktif: <strong>wave to earth — love.</strong> (45%)"}
+                <div class="ed-sec-head" style="margin-bottom:9px;">
+                  <span class="ed-sec-title">Musik Latar</span>
+                  <span class="ed-sec-meta">Vol 45%</span>
                 </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <label class="pill-btn pill-ghost-light" style="padding:7px 12px;font-size:11.5px;">
-                    + Unggah MP3 Opsional
-                    <input id="edAudioFile" type="file" accept="audio/*" class="hidden" />
-                  </label>
-                  ${state.data.customAudio ? `<button id="clearAudioBtn" type="button" class="pill-btn pill-ghost-light" style="padding:7px 12px;font-size:11.5px;color:#b8334e;">Reset ke wave to earth</button>` : ""}
+                <div class="music-strip">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    <span class="music-icon-badge" aria-hidden="true">&#9835;</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${state.data.customAudio ? esc(state.data.customAudioName || "Audio Kustom") : "wave to earth — love."}</div>
+                      <div style="font-size:10.5px;color:var(--sub);">${state.data.customAudio ? "Audio kustom aktif" : "Otomatis diputar saat surat dibuka"}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-shrink:0;">
+                    <label class="pill-btn pill-ghost-light" style="padding:6px 10px;font-size:11px;cursor:pointer;margin:0;">
+                      Ganti MP3
+                      <input id="edAudioFile" type="file" accept="audio/*" class="hidden" />
+                    </label>
+                    ${state.data.customAudio ? `<button id="clearAudioBtn" type="button" class="pill-btn pill-ghost-light" style="padding:6px 9px;font-size:11px;color:#b8334e;">Reset</button>` : ""}
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="letter-ed-col">
-              <div class="ed-card-box">
+              <div class="ed-card-box ed-letter-pane">
+                <div class="ed-sec-head">
+                  <span class="ed-sec-title">Naskah Surat Cinta</span>
+                  <span id="edWordCount" class="ed-sec-meta">${wordCnt} kata</span>
+                </div>
                 <label class="field-lbl" for="edTitle" style="margin-top:0;">Judul Surat</label>
-                <input id="edTitle" class="field-input" value="${esc(state.data.letterTitle)}" />
+                <input id="edTitle" class="field-input" value="${esc(state.data.letterTitle)}" style="margin-bottom:8px;" />
 
-                <label class="field-lbl" for="edBody">Isi Surat Cinta</label>
-                <textarea id="edBody" rows="7" class="field-textarea ed-letter-textarea">${esc(state.data.letterBody)}</textarea>
+                <label class="field-lbl" for="edBody" style="margin-top:2px;">Isi Surat</label>
+                <textarea id="edBody" rows="9" class="field-textarea ed-letter-textarea">${esc(state.data.letterBody)}</textarea>
 
-                <label class="field-lbl" for="edPs">P.S. Rahasia</label>
-                <input id="edPs" class="field-input" value="${esc(state.data.psNote)}" />
+                <label class="field-lbl" for="edPs" style="margin-top:10px;">P.S. Rahasia (Muncul di amplop kecil)</label>
+                <textarea id="edPs" rows="2" class="field-textarea ed-ps-textarea">${esc(state.data.psNote)}</textarea>
               </div>
             </div>
           </div>
@@ -3207,7 +3491,7 @@
 
           ${tabBody}
 
-          <div class="nav-row" style="margin-top:14px;">
+          <div class="nav-row studio-footer-bar">
             <button id="edPreviewBtn" type="button" class="pill-btn pill-ghost-light">Preview</button>
             <button id="edQrBtn" type="button" class="pill-btn pill-gold">Buat QR Kado ♡</button>
           </div>
@@ -3418,6 +3702,14 @@
         bind("edTitle", "letterTitle");
         bind("edBody", "letterBody");
         bind("edPs", "psNote");
+        const bodyEl = document.getElementById("edBody");
+        const wcEl = document.getElementById("edWordCount");
+        if (bodyEl && wcEl) {
+          bodyEl.addEventListener("input", () => {
+            const w = bodyEl.value.trim() ? bodyEl.value.trim().split(/\s+/).length : 0;
+            wcEl.textContent = `${w} kata`;
+          });
+        }
         const audUp = document.getElementById("edAudioFile");
         if (audUp) {
           audUp.addEventListener("change", (e) => {
@@ -4140,36 +4432,91 @@
       });
     }
 
-    /* ================= QR GENERATOR & RECIPIENT EXPORT ================= */
-    function getQrTargetUrl() {
-      const custom = document.getElementById("qrCustomUrl").value.trim();
-      if (custom && /^https?:\/\//i.test(custom)) return custom;
-      const lightPayload = {
-        theme: state.data.theme,
-        wrapperStyle: state.data.wrapperStyle,
-        bouquetCardStyle: state.data.bouquetCardStyle,
-        bouquetNote: state.data.bouquetNote,
-        ldrMode: state.data.ldrMode,
-        startDate: state.data.startDate,
-        recipient: state.data.recipient,
-        sender: state.data.sender,
-        meetDate: state.data.meetDate,
-        meetLabel: state.data.meetLabel,
-        letterTitle: state.data.letterTitle,
-        letterBody: state.data.letterBody,
-        psNote: state.data.psNote,
-        bouquet: state.data.bouquet
+    /* ================= QR GENERATOR, PERMANENT SAVE & EXPORT ================= */
+    let qrLinkMode = "instant"; // "instant" (#gift=...) | "static" (#kado)
+
+    function buildCompactGiftHash() {
+      const compact = {
+        _c: 1,
+        t: state.data.theme,
+        w: state.data.wrapperStyle,
+        cs: state.data.bouquetCardStyle,
+        bn: state.data.bouquetNote,
+        lm: state.data.ldrMode !== false ? 1 : 0,
+        sd: state.data.startDate,
+        r: state.data.recipient,
+        s: state.data.sender,
+        md: state.data.meetDate,
+        ml: state.data.meetLabel,
+        lt: state.data.letterTitle,
+        lb: state.data.letterBody,
+        ps: state.data.psNote,
+        b: (state.data.bouquet || []).map((st) => [
+          st.flowerId,
+          Math.round(st.x || 0),
+          Math.round(st.y || 0),
+          Math.round(st.rot || 0),
+          Number((st.scale || 1).toFixed(2)),
+          st.z || 10,
+          st.flipX ? 1 : 0
+        ])
       };
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(lightPayload))));
-      const base = location.href.split("#")[0];
-      return `${base}#gift=${encoded}`;
+      return btoa(unescape(encodeURIComponent(JSON.stringify(compact))))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+    }
+
+    function getBaseHostingUrl() {
+      const custom = document.getElementById("qrCustomUrl").value.trim();
+      if (custom && /^https?:\/\//i.test(custom)) return custom.split("#")[0];
+      return location.href.split("#")[0];
+    }
+
+    function getQrTargetUrl() {
+      const base = getBaseHostingUrl();
+      if (qrLinkMode === "static") return `${base}#kado`;
+      return `${base}#gift=${buildCompactGiftHash()}`;
+    }
+
+    function updateQrModeUi() {
+      const instBtn = document.getElementById("qrModeInstantBtn");
+      const statBtn = document.getElementById("qrModeStaticBtn");
+      const desc = document.getElementById("qrModeDesc");
+      if (instBtn && statBtn) {
+        instBtn.className = `pill-btn ${qrLinkMode === "instant" ? "pill-rose" : "pill-ghost-light"}`;
+        statBtn.className = `pill-btn ${qrLinkMode === "static" ? "pill-rose" : "pill-ghost-light"}`;
+      }
+      if (desc) {
+        desc.innerHTML = qrLinkMode === "instant"
+          ? "<strong>Link Instan:</strong> Membawa buket, bungkus, kartu mini, tema, LDR &amp; surat langsung di dalam URL/QR—langsung sama di HP lain tanpa upload ulang! (Jika mengganti foto sendiri, tetap unduh &amp; upload <strong>index.html</strong> di bawah)."
+          : "<strong>Link Pendek (#kado):</strong> QR super cepat di-scan. Gunakan setelah kamu mengunduh &amp; mengunggah <strong>index.html</strong> permanen di bawah ke GitHub agar semua foto &amp; settingan 100% sama di setiap perangkat.";
+      }
     }
 
     function renderQrCode() {
       const box = document.getElementById("qrContainer");
+      const hint = document.getElementById("qrModeHint");
       box.innerHTML = "";
       const target = getQrTargetUrl();
-      if (typeof QRCode !== "undefined") {
+      if (typeof QRCode === "undefined") {
+        box.textContent = "QR tidak tersedia offline.";
+        return;
+      }
+      // QR v40-L supports up to ~2953 bytes; if letter is very long, fall back cleanly to #kado in QR & inform user
+      if (target.length > 2600 && qrLinkMode === "instant") {
+        new QRCode(box, {
+          text: `${getBaseHostingUrl()}#kado`,
+          width: 176,
+          height: 176,
+          colorDark: "#3f121e",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.L
+        });
+        if (hint) hint.textContent = "Surat panjang: pakai 'Salin Link Kado' atau upload index.html permanen ♡";
+        return;
+      }
+      try {
         new QRCode(box, {
           text: target,
           width: 176,
@@ -4178,14 +4525,26 @@
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.L
         });
-      } else {
-        box.textContent = "QR tidak tersedia offline.";
+        if (hint) hint.textContent = qrLinkMode === "instant"
+          ? "QR ini sudah membawa settingan buket & suratmu ♡"
+          : "Scan QR untuk membuka amplop & buketmu ♡";
+      } catch (e) {
+        new QRCode(box, {
+          text: `${getBaseHostingUrl()}#kado`,
+          width: 176,
+          height: 176,
+          colorDark: "#3f121e",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.L
+        });
+        if (hint) hint.textContent = "Gunakan 'Salin Link Kado' atau upload index.html permanen ♡";
       }
     }
 
     function openQrModal() {
       document.getElementById("qrRecipientLabel").textContent = `UNTUK ${state.data.recipient.toUpperCase()}`;
       document.getElementById("qrModal").classList.add("open");
+      updateQrModeUi();
       renderQrCode();
     }
 
@@ -4193,13 +4552,25 @@
       const u = document.getElementById("ghUser").value.trim().replace(/^@/, "");
       const r = document.getElementById("ghRepo").value.trim().replace(/^\/+|\/+$/g, "");
       if (u && r) {
-        document.getElementById("qrCustomUrl").value = `https://${u}.github.io/${r}/#kado`;
+        document.getElementById("qrCustomUrl").value = `https://${u}.github.io/${r}/`;
         renderQrCode();
       }
     }
     document.getElementById("ghUser").addEventListener("input", syncGhUrl);
     document.getElementById("ghRepo").addEventListener("input", syncGhUrl);
     document.getElementById("qrCustomUrl").addEventListener("input", renderQrCode);
+    document.getElementById("qrModeInstantBtn").addEventListener("click", () => { qrLinkMode = "instant"; updateQrModeUi(); renderQrCode(); });
+    document.getElementById("qrModeStaticBtn").addEventListener("click", () => { qrLinkMode = "static"; updateQrModeUi(); renderQrCode(); });
+
+    document.getElementById("copyGiftLinkBtn").addEventListener("click", async () => {
+      const url = getQrTargetUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Link kado dengan settinganmu berhasil disalin! ♡");
+      } catch (e) {
+        prompt("Salin link kado ini:", url);
+      }
+    });
 
     document.getElementById("downloadQrBtn").addEventListener("click", () => {
       const qrImg = document.querySelector("#qrContainer img") || document.querySelector("#qrContainer canvas");
@@ -4252,21 +4623,68 @@
       showToast("Kartu QR PNG berhasil diunduh!");
     });
 
-    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
-      let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      // Lock into recipient-only mode and bake user's exact edited data (including uploaded photos & dragged bouquet)
-      html = html.replace("const RECIPIENT_LOCKED = false;", "const RECIPIENT_LOCKED = true;");
-      const bakedBlock = `/* BAKED_DATA_START */\n    const DEFAULT_DATA = ${JSON.stringify(state.data)};\n    /* BAKED_DATA_END */`;
-      html = html.replace(/\/\* BAKED_DATA_START \*\/[\s\S]*?\/\* BAKED_DATA_END \*\//, bakedBlock);
-      html = html.replace(/data-src-key="[^"]*"/gi, "");
-      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    function exportBakedHtml(lockRecipient) {
+      const clone = document.documentElement.cloneNode(true);
+      const clStage = clone.querySelector("#stage");
+      if (clStage) clStage.innerHTML = "";
+      const clAmb = clone.querySelector("#ambientLayer");
+      if (clAmb) clAmb.innerHTML = "";
+      clone.querySelectorAll(".overlay.open, .audio-dock.open, .toast.show").forEach((el) => {
+        el.classList.remove("open", "show");
+      });
+      let outHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      outHtml = outHtml.replace(
+        /const RECIPIENT_LOCKED = (?:false|true);/,
+        `const RECIPIENT_LOCKED = ${lockRecipient ? "true" : "false"};`
+      );
+      const safeJson = JSON.stringify(state.data).replace(/<\/script/gi, "<\\/script");
+      const bakedBlock = `/* BAKED_DATA_START */\n    const DEFAULT_DATA = ${safeJson};\n    /* BAKED_DATA_END */`;
+      outHtml = outHtml.replace(/\/\* BAKED_DATA_START \*\/[\s\S]*?\/\* BAKED_DATA_END \*\//, bakedBlock);
+      const blob = new Blob([outHtml], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = "index.html";
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+      showToast(lockRecipient
+        ? "index.html Final (terkunci) diunduh — upload ke GitHub agar sama di semua HP! ♡"
+        : "index.html Studio + Settingan Ku diunduh permanen! ♡");
+    }
+
+    document.getElementById("downloadHtmlBtn").addEventListener("click", () => exportBakedHtml(true));
+    document.getElementById("downloadStudioHtmlBtn").addEventListener("click", () => exportBakedHtml(false));
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `settingan-kado-${(state.data.recipient || "2027").replace(/[^a-z0-9]/gi, "_")}.json`;
+      a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("File kado khusus pasangan (.html) diunduh!");
+      showToast("Backup settingan (.json) berhasil disimpan! ♡");
+    });
+
+    document.getElementById("importJsonInp").addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          state.data = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...parsed };
+          saveData();
+          render();
+          updateQrModeUi();
+          renderQrCode();
+          showToast("Settingan kado berhasil dimuat! ♡");
+        } catch (err) {
+          showToast("File backup JSON tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = "";
     });
 
     /* Global Listeners */
