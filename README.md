@@ -1,16 +1,14 @@
-# The Letter 2027 — Studio & Kado Digital Romantis (Final v3)
+# For the one and Only — The Letter 2027 (Modular Edition)
 
-Paket proyek modular siap unggah ke **GitHub Pages** (`https://dummyhan-wishlist.github.io/For-the-one-and-Only/`).
+Struktur kode yang sudah dipisah rapi agar mudah diedit, dirawat, dan di-deploy ke **GitHub Pages** (`https://dummyhan-wishlist.github.io/For-the-one-and-Only/`).
 
-## Pembaruan di Versi Ini
-1. **Simpan Permanen Lintas Perangkat (Bebas Masalah Cookie)**:
-   - **Link Instan (`#gift=...`) + Salin Link Kado**: Membawa buket, bungkus, kartu mini, tema, Mode LDR, tanggal, dan surat langsung di URL/QR.
-   - **Download `index.html` Permanen (2 Pilihan)**: Versi *Final Terkunci untuk Pasangan* (termasuk foto upload) atau *Studio + Settingan Ku Permanen*.
-   - **Backup & Muat Settingan (`.json`)**: Simpan dan lanjutkan edit di perangkat mana pun.
-2. **Tampilan Tab 2 (`Surat & Tema`) Lebih Bersih & Profesional**: Kolom kiri-kanan sejajar penuh, kartu *swatch* tema, *segmented toggle* Mode LDR, strip musik modern, penghitung kata otomatis, dan kolom P.S. 2 baris.
-3. **8 Kepala Bunga Cat Air Penuh Tanpa Tangkai**: Animasi bunga jatuh latar belakang memakai 8 kepala bunga asli (*Mawar Merah*, *Lily Casablanca*, *Peony Peach*, *Bunga Matahari*, *Anyelir Pink*, *Gerbera Coral*, *Hydrangea*, *Mawar Pink*) di atas atmosfer *velvet vignette*, bokeh hangat, dan partikel cahaya emas.
-4. **Perbaikan Bingkai Kartu**: Garis samar di luar kartu sudah diperbaiki sehingga seluruh bingkai & ornamen sudut emas presisi.
+## Struktur File
+- `index.html` — Struktur halaman utama & modal (Studio + Penerima + QR)
+- `styles.css` — Seluruh gaya visual, tema (Burgundy, Senja, Lavender), responsif HP/desktop, dan animasi latar
+- `app.js` — Logika interaktif Studio Buket 4 langkah, Scrapbook Polaroid, Mode LDR/Non-LDR, audio latar, dan QR terkompresi (`#giftz=`)
+- `assets/` — 34 file aset teroptimasi (16 tangkai bunga cat air, 8 kepala bunga jatuh tanpa tangkai, 3 bungkus 2-lapis, 3 foto kenangan, dan audio `wave to earth — love.`)
 
 ## Cara Deploy ke GitHub Pages
-1. Ekstrak ZIP ini, lalu upload `index.html` dan folder `assets/` ke repository `dummyhan-wishlist/For-the-one-and-Only` (branch `main`).
-2. Jika ingin langsung menanam foto & surat personalmu secara permanen, edit dulu di Studio, klik **QR Kado → Download index.html Final**, lalu upload file `index.html` hasil unduhan tersebut ke GitHub.
+1. Ekstrak `for_the_one_and_only_modular.zip`.
+2. Unggah `index.html`, `styles.css`, `app.js`, dan folder `assets/` ke repository `dummyhan-wishlist/For-the-one-and-Only` (branch `main`).
+3. Buka `https://dummyhan-wishlist.github.io/For-the-one-and-Only/` untuk Studio, atau bagikan QR / `#kado` / `#giftz=...` ke pasangan.
