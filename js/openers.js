@@ -135,11 +135,42 @@
     `;
   }
 
+  // 5. LIONTIN HATI (Watercolor locket-closed opens into locket-open with photo & special date)
+  function renderLocket(data, isMini) {
+    const rec = escHtml(trimWords(data.recipient || "My Love", 15));
+    const meet = escHtml(trimWords(data.meetLabel || "2027", 18));
+    const photoSrc = (data.photos && data.photos[0] && data.photos[0].src) || "assets/photos/memory-01.jpg";
+    return `
+      <div class="op-wc op-wc-locket ${isMini ? "is-mini" : "is-full"}">
+        <div class="op-wc-glow"></div>
+
+        <!-- Open Gold Locket with Photo (Left) & Special Date (Right) -->
+        <div class="wc-lk-open-wrap">
+          <img class="wc-lk-open-img" src="${OPENER_ASSETS.locketOpen}" alt="Liontin Terbuka" draggable="false" />
+          <div class="wc-lk-left-photo">
+            <img src="${escHtml(photoSrc)}" alt="Kenangan" draggable="false" />
+          </div>
+          <div class="wc-lk-right-note">
+            <div class="wc-lk-kicker">OUR UNIVERSE</div>
+            <div class="wc-lk-to font-hand">${rec}</div>
+            <div class="wc-lk-date">${meet}</div>
+          </div>
+        </div>
+
+        <!-- Closed Gold Heart Locket -->
+        <div class="wc-lk-closed-wrap">
+          <img class="wc-lk-closed-img" src="${OPENER_ASSETS.locketClosed}" alt="Liontin Hati" draggable="false" />
+        </div>
+      </div>
+    `;
+  }
+
   window.renderMechanicalOpener = function (op, data, isMini) {
     if (op === "suitcase") return renderSuitcase(data, isMini);
     if (op === "bottle") return renderBottle(data, isMini);
     if (op === "diary") return renderDiary(data, isMini);
     if (op === "cassette") return renderCassette(data, isMini);
+    if (op === "locket") return renderLocket(data, isMini);
     return "";
   };
 })();

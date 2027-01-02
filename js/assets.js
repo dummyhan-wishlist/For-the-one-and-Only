@@ -294,4 +294,7 @@ const OPENER_ASSETS = {
   diaryOpen: "assets/openers/diary-open.webp",
   cassette: "assets/openers/cassette-body.webp",
   cassetteBody: "assets/openers/cassette-body.webp",
+  locket: "assets/openers/locket-closed.webp",
+  locketClosed: "assets/openers/locket-closed.webp",
+  locketOpen: "assets/openers/locket-open.webp",
 };

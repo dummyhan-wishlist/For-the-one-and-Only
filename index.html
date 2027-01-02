@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <link rel="stylesheet" href="css/style.css?v=12.10" />
+  <link rel="stylesheet" href="css/style.css?v=13.0" />
 </head>
 <body data-theme="burgundy">
   <!-- Ambient Candlelit Bokeh + 6 Gentle Falling Petals -->
@@ -107,19 +107,26 @@
     </div>
   </div>
 
-  <!-- Wish Jar 2027 Modal -->
-  <div id="wishModal" class="overlay">
-    <div class="modal-box" style="max-width:410px;">
+  <!-- Wish Jar 2027 & Swipe Resolusi Modal -->
+  <div id="wishModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
+    <div class="modal-box" style="max-width:420px;">
       <button type="button" data-close-modal="wishModal" class="qr-close-x" aria-label="Tutup" style="position:absolute;top:12px;right:12px;">&times;</button>
       <h3 id="wishModalTitle" class="card-title" style="font-size:24px;">Kapsul Harapan 2027</h3>
-      <p id="wishModalSub" class="card-sub" style="margin-bottom:10px;">Tulis satu harapan atau tempat yang ingin kita kunjungi bersama di 2027.</p>
-      <div id="wishSenderBox" class="wish-sender-note hidden"></div>
-      <textarea id="wishInput" rows="3" class="field-textarea" placeholder="Semoga di 2027 kita bisa..."></textarea>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-        <button id="saveWishBtn" type="button" class="pill-btn pill-gold" style="padding:9px;">Simpan ke Bintang</button>
-        <button id="copyWishBtn" type="button" class="pill-btn pill-rose" style="padding:9px;">Salin ke WA</button>
+      <p id="wishModalSub" class="card-sub" style="margin-bottom:10px;">Tulis harapanmu atau geser kartu resolusi 2027 untuk memilih momen yang ingin kita wujudkan.</p>
+      <div class="seg-track" style="margin-bottom:12px;" role="tablist" aria-label="Mode Kapsul 2027">
+        <button id="wishTabWrite" type="button" role="tab" aria-selected="true" class="seg-btn active">Tulis Harapan</button>
+        <button id="wishTabSwipe" type="button" role="tab" aria-selected="false" class="seg-btn">Swipe Resolusi 2027</button>
       </div>
-      <div id="wishSavedBox" class="wish-history-list hidden"></div>
+      <div id="wishWritePane">
+        <div id="wishSenderBox" class="wish-sender-note hidden"></div>
+        <textarea id="wishInput" rows="3" class="field-textarea" placeholder="Semoga di 2027 kita bisa..."></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+          <button id="saveWishBtn" type="button" class="pill-btn pill-gold" style="padding:9px;">Simpan ke Bintang</button>
+          <button id="copyWishBtn" type="button" class="pill-btn pill-rose" style="padding:9px;">Salin ke WA</button>
+        </div>
+        <div id="wishSavedBox" class="wish-history-list hidden"></div>
+      </div>
+      <div id="wishSwipePane" class="hidden"></div>
     </div>
   </div>
 
@@ -294,8 +301,9 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="js/assets.js?v=12.10"></script>
-  <script src="js/openers.js?v=12.9"></script>
-  <script src="js/app.js?v=12.9"></script>
+  <script src="js/assets.js?v=13.0"></script>
+  <script src="js/openers.js?v=13.0"></script>
+  <script src="js/experiences.js?v=13.0"></script>
+  <script src="js/app.js?v=13.0"></script>
 </body>
 </html>

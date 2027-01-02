@@ -1161,7 +1161,7 @@ function renderEditorStudio() {
                    <span class="tape-half tape-half-r">DIBANTING ⚠</span>
                  </div>
                </div>`
-            : ["suitcase", "bottle", "diary", "cassette"].includes(curOp)
+            : ["suitcase", "bottle", "diary", "cassette", "locket"].includes(curOp)
               ? renderMechanicalOpener(curOp, state.data, true)
                     : `<div class="mini-env">
                          ${state.data.ldrMode !== false ? `<div class="mini-env-air">AIR MAIL</div>` : ""}
@@ -1346,6 +1346,22 @@ function renderEditorStudio() {
                 <span class="opener-opt-ico"><img class="opener-opt-thumb" src="${OPENER_ASSETS.cassette}" alt="" /></span>
                 <span><div class="opener-opt-name">Kaset Mixtape</div><div class="opener-opt-sub">Retro nostalgia</div></span>
               </button>
+              <button type="button" data-opener="locket" class="opener-opt-card ${curOp === "locket" ? "active" : ""}">
+                <span class="opener-opt-ico"><img class="opener-opt-thumb" src="${OPENER_ASSETS.locket}" alt="" /></span>
+                <span><div class="opener-opt-name">Liontin Hati</div><div class="opener-opt-sub">Emas &amp; foto kenangan</div></span>
+              </button>
+            </div>
+
+            <div class="challenge-picker-strip">
+              <div class="cps-head">
+                <span class="ed-sec-title" style="font-size:11.5px;">Tantangan Sebelum Surat</span>
+                <span class="ed-sec-meta">${({ puzzle: "Puzzle 3×3", stars: "Konstelasi Hati", cinema: "Midnight Cinema" }[state.data.challengeMode || "puzzle"])}</span>
+              </div>
+              <div class="seg-track" role="radiogroup" aria-label="Tantangan sebelum surat">
+                <button type="button" data-challenge="puzzle" class="seg-btn ${(state.data.challengeMode || "puzzle") === "puzzle" ? "active" : ""}">Puzzle 3×3</button>
+                <button type="button" data-challenge="stars" class="seg-btn ${state.data.challengeMode === "stars" ? "active" : ""}">Konstelasi</button>
+                <button type="button" data-challenge="cinema" class="seg-btn ${state.data.challengeMode === "cinema" ? "active" : ""}">Bioskop</button>
+              </div>
             </div>
 
             <div id="liveOpenerPreview" class="live-opener-stage" title="Ketuk untuk uji animasi buka">
@@ -1955,6 +1971,14 @@ function renderEditorStudio() {
         saveData(); chime(587.33); render();
       });
     });
+    stage.querySelectorAll("[data-challenge]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.data.challengeMode = b.dataset.challenge;
+        state.starsConnected = 0;
+        state.cinemaTorn = false;
+        saveData(); chime(659.25); render();
+      });
+    });
     stage.querySelectorAll("[data-pintog]").forEach((b) => {
       b.addEventListener("click", () => {
         state.data.pinEnabled = b.dataset.pintog === "on";
@@ -2544,6 +2568,10 @@ function renderRecipientPage() {
       subLabel = "Kaset kenangan khusus untukmu. Ketuk untuk memutar Side A";
       btnLabel = "Putar Kaset Mixtape";
       openerHtml = `<div id="envTrigger" class="op-v2-trigger" role="button" tabindex="0" aria-label="Putar kaset mixtape">${renderMechanicalOpener("cassette", state.data, false)}</div>`;
+    } else if (op === "locket") {
+      subLabel = "Liontin emas berisi kenangan kita. Ketuk untuk membukanya";
+      btnLabel = "Buka Liontin Hati";
+      openerHtml = `<div id="envTrigger" class="op-v2-trigger" role="button" tabindex="0" aria-label="Buka liontin hati">${renderMechanicalOpener("locket", state.data, false)}</div>`;
     } else {
       openerHtml = `
         <div id="envTrigger" class="envelope-wrap" role="button" tabindex="0" aria-label="Buka amplop">
@@ -2559,7 +2587,7 @@ function renderRecipientPage() {
 
     stage.innerHTML = `
       <div style="text-align:center;">
-        <div style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">${({ shippingbox: "Paket Ekspedisi • Fragile", parcel: "Paket Cinta Tiba", giftbox: "Kado Spesial Untukmu", suitcase: "Kiriman Jarak Jauh • LDR", bottle: "Pesan Dari Seberang", diary: "Jurnal Kenangan Kita", cassette: "Mixtape Spesial • Side A" }[op] || "Sebuah Surat Untukmu")}</div>
+        <div style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">${({ shippingbox: "Paket Ekspedisi • Fragile", parcel: "Paket Cinta Tiba", giftbox: "Kado Spesial Untukmu", suitcase: "Kiriman Jarak Jauh • LDR", bottle: "Pesan Dari Seberang", diary: "Jurnal Kenangan Kita", cassette: "Mixtape Spesial • Side A", locket: "Our Little Universe • Liontin" }[op] || "Sebuah Surat Untukmu")}</div>
         <h1 class="font-serif" style="font-size:38px;font-weight:600;margin:0 0 6px;color:var(--paper);line-height:1.1;">Untuk ${esc(state.data.recipient)}</h1>
         <p style="font-size:13px;color:rgba(251,242,230,0.78);margin:0 0 22px;">${subLabel}</p>
         ${openerHtml}
@@ -2585,6 +2613,15 @@ function renderRecipientPage() {
     });
     document.getElementById("openEnvBtn").addEventListener("click", openIt);
   } else if (state.page === "puzzle") {
+    const chMode = state.data.challengeMode || "puzzle";
+    if (chMode === "stars" && typeof window.renderStarsChallenge === "function") {
+      window.renderStarsChallenge(stage, state, { chime, spawnSparkleBurst, toggleSound, goPage });
+      return;
+    }
+    if (chMode === "cinema" && typeof window.renderCinemaChallenge === "function") {
+      window.renderCinemaChallenge(stage, state, { chime, spawnSparkleBurst, toggleSound, goPage });
+      return;
+    }
     const imgSrc = (state.data.photos[0] && state.data.photos[0].src) || DEFAULT_DATA.photos[0].src;
     const okCount = state.puzzleOrder.filter((v, i) => v === i).length;
     stage.innerHTML = `
@@ -3708,6 +3745,25 @@ function openWishModal() {
     }
   }
   renderWishHistory();
+  const tabW = document.getElementById("wishTabWrite");
+  const tabS = document.getElementById("wishTabSwipe");
+  const paneW = document.getElementById("wishWritePane");
+  const paneS = document.getElementById("wishSwipePane");
+  const switchWishTab = (mode) => {
+    const isSwipe = mode === "swipe";
+    if (tabW) { tabW.classList.toggle("active", !isSwipe); tabW.setAttribute("aria-selected", String(!isSwipe)); }
+    if (tabS) { tabS.classList.toggle("active", isSwipe); tabS.setAttribute("aria-selected", String(isSwipe)); }
+    if (paneW) paneW.classList.toggle("hidden", isSwipe);
+    if (paneS) {
+      paneS.classList.toggle("hidden", !isSwipe);
+      if (isSwipe && typeof window.renderResolutionSwipeDeck === "function") {
+        window.renderResolutionSwipeDeck(paneS, state, { chime, showToast });
+      }
+    }
+  };
+  if (tabW) tabW.onclick = () => switchWishTab("write");
+  if (tabS) tabS.onclick = () => switchWishTab("swipe");
+  switchWishTab("write");
   document.getElementById("wishModal").classList.add("open");
   chime(587.33);
 }
