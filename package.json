@@ -1,0 +1,14 @@
+{
+  "name": "for-the-one-and-only",
+  "version": "12.5.0",
+  "private": true,
+  "description": "The Letter 2027 — Interactive Romantic Letter & Bouquet Studio",
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o css/style.css --minify",
+    "watch:css": "tailwindcss -i src/input.css -o css/style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

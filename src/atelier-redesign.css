@@ -1,0 +1,574 @@
+/* ============================================================================
+   ATELIER EDITORIAL REDESIGN & UX POLISH (Tailwind v4 + Taste + UI/UX Pro Max)
+   Scoped in @layer components so Tailwind utilities always win cleanly.
+   ============================================================================ */
+
+/* 1. Viewport Overflow Guard & Accessible Focus Rings */
+html,
+body {
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.ambient-layer {
+  overflow: hidden;
+  contain: layout paint;
+}
+
+:is(button, a, input, textarea, select, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--rose-deep);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.topbar :is(button, a):focus-visible,
+.audio-dock :is(button, input):focus-visible,
+.qr-card-preview :is(button, a):focus-visible {
+  outline-color: var(--gold);
+}
+
+button,
+[role="button"],
+summary,
+label[for] {
+  cursor: pointer;
+}
+
+/* 2. Top Bar — Clean Breathing Room & Comfortable Touch Targets */
+.topbar {
+  padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+  gap: 10px;
+  background: color-mix(in srgb, var(--topbar-bg) 88%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mode-switch {
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mode-btn {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.mode-btn.active {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.topbar .pill-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  transition: transform 160ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.topbar .pill-btn:active {
+  transform: scale(0.97);
+}
+
+.topbar .pill-ghost-dark {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--paper);
+}
+
+.topbar .pill-ghost-dark:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.topbar .pill-gold {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+    gap: 6px;
+  }
+  .topbar-actions {
+    gap: 5px;
+  }
+  .mode-btn {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .topbar .pill-btn {
+    min-height: 34px;
+    min-width: 34px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+  .topbar-btn-text-hide-xs {
+    display: none;
+  }
+}
+
+/* 3. Editorial Stationery Card & Studio Header (Zero AI-Slop Chrome) */
+.stationery-card {
+  border-radius: 26px;
+  border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.atelier-header {
+  padding: 4px 4px 14px;
+  margin-bottom: 14px;
+  text-align: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.atelier-eyebrow {
+  display: none;
+}
+
+.atelier-header .card-title {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 4.2vw, 34px) !important;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.atelier-subtitle {
+  margin: 6px auto 0;
+  max-width: 44ch;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sub);
+}
+
+/* 4. 7-Tab Studio Navigation — Crisp Single-Row Scrollable Rail */
+.ed-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0 auto 18px !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 16px;
+}
+
+.ed-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .ed-tabs {
+    justify-content: space-between;
+    padding: 5px 6px;
+  }
+}
+
+.ed-tab {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  min-height: 38px;
+  padding: 0 14px !important;
+  border-radius: 12px !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  color: var(--sub);
+  background: transparent;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+@media (min-width: 820px) {
+  .ed-tab {
+    flex: 1 1 0;
+  }
+}
+
+.ed-tab:hover:not(.active) {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 65%, transparent);
+}
+
+.ed-tab.active {
+  color: var(--ink) !important;
+  background: #ffffff !important;
+  border-color: color-mix(in srgb, var(--ink) 10%, transparent) !important;
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--ink) 10%, transparent) !important;
+}
+
+.ed-tab .tab-num {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--sub);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.ed-tab.active .tab-num {
+  background: var(--rose-deep);
+  color: #ffffff;
+}
+
+/* 5. Bouquet Canvas & Sub-Tabs — Artisanal Frame, No Dashed Wireframe */
+.bouquet-canvas-box,
+#editorBouquetBox,
+.bouquet-stage {
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-color: color-mix(in srgb, var(--ink) 12%, transparent) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -18px 36px color-mix(in srgb, var(--ink) 5%, transparent),
+    0 8px 24px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.bq-step-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.bq-step-btn {
+  min-height: 36px;
+  padding: 0 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+  border-radius: 10px !important;
+  color: var(--sub);
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.bq-step-btn.active {
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+/* 6. Studio Cards, Flower Grid & Stepper Touch Targets */
+.studio-desktop-card,
+.ed-card-box {
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.studio-section-lbl,
+.ed-sec-head {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none !important;
+  color: var(--ink);
+}
+
+.preset-btn {
+  min-height: 32px;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  border-style: solid !important;
+  border-color: color-mix(in srgb, var(--rose-deep) 28%, transparent) !important;
+  background: color-mix(in srgb, var(--rose-deep) 7%, #ffffff) !important;
+  color: var(--rose-deep) !important;
+  font-size: 11.5px !important;
+  font-weight: 600;
+  transition: background-color 160ms ease, transform 140ms ease, border-color 160ms ease;
+}
+
+.preset-btn:hover {
+  background: color-mix(in srgb, var(--rose-deep) 14%, #ffffff) !important;
+  border-color: color-mix(in srgb, var(--rose-deep) 45%, transparent) !important;
+}
+
+.preset-btn:active {
+  transform: scale(0.97);
+}
+
+/* Eliminate cramped nested scroll trap on mobile and double scrollbars on desktop */
+.flower-card-grid {
+  max-height: none !important;
+  overflow: visible !important;
+  padding-right: 0 !important;
+}
+
+@media (max-width: 819px) {
+  .flower-card-grid {
+    gap: 10px !important;
+  }
+}
+
+.flower-vis-card {
+  border-radius: 16px !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent) !important;
+  background: #ffffff !important;
+  padding: 12px 10px 10px !important;
+  min-width: 0;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.flower-vis-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.flower-vis-card.has-stems {
+  border-color: color-mix(in srgb, var(--rose-deep) 58%, transparent) !important;
+  background: color-mix(in srgb, var(--rose-deep) 3%, #ffffff) !important;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--rose-deep) 12%, transparent);
+}
+
+.flower-vis-card .fn {
+  font-size: 12.5px !important;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.flower-stepper {
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+
+.flower-step-btn {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px;
+  min-height: 32px;
+  font-size: 15px !important;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.flower-step-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+@media (min-width: 820px) {
+  .flower-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .flower-vis-card {
+    padding: 10px 6px 8px !important;
+  }
+  .flower-stepper {
+    gap: 4px !important;
+  }
+  .flower-step-btn {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px;
+    min-height: 26px;
+    font-size: 13px !important;
+  }
+}
+
+/* 7. Studio Footer Bar — Balanced, Non-Cluttered */
+.studio-footer-bar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px !important;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.studio-footer-bar .pill-btn {
+  min-height: 42px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+@media (max-width: 560px) {
+  .studio-footer-bar {
+    display: grid !important;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 8px;
+  }
+  .studio-footer-bar .pill-btn {
+    width: 100%;
+    padding: 0 12px;
+  }
+}
+
+/* 8. Preview Flow Fixes — Airmail Date, Letter Footer, Bouquet Stems */
+.airmail-stamp {
+  max-width: none !important;
+  min-width: 106px;
+  white-space: nowrap;
+  padding: 6px 10px !important;
+  line-height: 1.35 !important;
+}
+
+.letter-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.letter-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.letter-controls-group .pill-btn {
+  min-height: 34px;
+  padding: 0 11px !important;
+  font-size: 12px !important;
+}
+
+.letter-sender-sig {
+  font-size: 23px;
+  line-height: 1.15;
+  color: var(--ink);
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+/* Bouquet mini-card readability */
+.bq-mini-card {
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 8px 22px rgba(24, 8, 12, 0.16) !important;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.bq-mini-card:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 0 12px 26px rgba(24, 8, 12, 0.22) !important;
+}
+
+/* 9. Modals & Inputs — Crisp Contrast, Spacing & Close Targets */
+.modal-box {
+  border-radius: 24px !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.42);
+}
+
+.qr-close-x,
+.modal-close-btn {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px;
+  min-height: 34px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px !important;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.field-input,
+.field-textarea {
+  border-radius: 12px !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent) !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  color: var(--ink) !important;
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.field-input:focus,
+.field-textarea:focus {
+  background: #ffffff !important;
+  border-color: var(--rose-deep) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rose-deep) 14%, transparent) !important;
+  outline: none;
+}
+
+.nav-row .pill-btn {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 10. Audio Dock Refinement */
+.audio-dock {
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* 11. Respect Reduced Motion Globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

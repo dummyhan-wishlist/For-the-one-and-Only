@@ -257,7 +257,7 @@ function updateAudioUI() {
 
   if (pct) pct.textContent = `${currentVolume}%`;
   if (slider && Number(slider.value) !== currentVolume) slider.value = String(currentVolume);
-  if (lbl) lbl.textContent = isLive ? `${currentVolume}%` : "Mati";
+  if (lbl) lbl.textContent = isLive ? `${currentVolume}%` : "Musik";
   if (eq) eq.classList.toggle("playing", isLive && currentVolume > 0);
   if (dot) {
     dot.className = "audio-status-dot" + (isLive && currentVolume > 0 ? " live" : isLive && currentVolume === 0 ? " warn" : "");
@@ -714,13 +714,22 @@ function applyGreeneryStyle(mode) {
   render();
 }
 
+function truncateWords(str, max) {
+  const clean = String(str || "").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  const trimmed = lastSpace > Math.floor(max * 0.55) ? cut.slice(0, lastSpace) : cut;
+  return trimmed.replace(/[\s,.;:!?-]+$/, "") + "…";
+}
+
 function renderMiniBouquetCardHtml(clickable = false) {
   const st = CARD_STYLES.find((c) => c.id === (state.data.bouquetCardStyle || "cream")) || CARD_STYLES[0];
-  const notePreview = (state.data.bouquetNote || "Untukmu ♡").slice(0, 46);
+  const notePreview = truncateWords(state.data.bouquetNote || "Untukmu ♡", 44);
   return `<button type="button" ${clickable ? 'id="openBqCardBtn"' : 'data-bqpanel="wrap"'} class="bq-mini-card ${st.cls}" title="Buka kartu buket">
-    <div style="font-size:8px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.75;">Untuk ${esc(state.data.recipient)}</div>
-    <div class="font-hand" style="font-size:12px;line-height:1.15;margin-top:2px;">${esc(notePreview)}${(state.data.bouquetNote || "").length > 46 ? "…" : ""}</div>
-    <div style="font-size:7.5px;opacity:0.65;margin-top:3px;">${clickable ? "Ketuk kartu ↗" : "Edit kartu"}</div>
+    <div style="font-size:8.5px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.72;">Untuk ${esc(state.data.recipient)}</div>
+    <div class="font-hand" style="font-size:12.5px;line-height:1.18;margin-top:2px;">${esc(notePreview)}</div>
+    <div style="font-size:8px;opacity:0.68;margin-top:3px;">${clickable ? "Buka kartu" : "Edit kartu"}</div>
   </button>`;
 }
 
@@ -816,10 +825,10 @@ function renderEditorStudio() {
           <div class="studio-section-lbl" style="margin-top:0;">
             <span>Pilih Bunga Utama</span>
             <div style="display:flex;gap:5px;align-items:center;">
-              <button type="button" id="autoArrangeBtn" class="preset-btn">✦ Susun Otomatis</button>
+              <button type="button" id="autoArrangeBtn" class="preset-btn">Susun Otomatis</button>
             </div>
           </div>
-          <div style="font-size:10.5px;color:var(--sub);margin:-2px 0 8px;">Ketuk kartu untuk pilih / batal pilih, atau atur jumlah dengan <strong>− / +</strong> (maks. ${MAX_PER_FLOWER}/jenis).</div>
+          <div style="font-size:11.5px;color:var(--sub);margin:-2px 0 10px;line-height:1.4;">Ketuk kartu untuk memilih bunga, atau atur jumlahnya dengan <strong>− / +</strong> (maks. ${MAX_PER_FLOWER} per jenis).</div>
           <div class="flower-card-grid">
             ${mainFlowers
               .map((f) => {
@@ -1028,7 +1037,7 @@ function renderEditorStudio() {
               </div>
             </div>
           </div>`
-        : `<div class="ed-card-box" style="text-align:center;padding:28px 16px;color:var(--sub);font-size:12px;">Ketuk salah satu bunga di kanvas atau tambahkan bunga di tab <strong>1. Bunga</strong> untuk mulai mengatur posisi.</div>`;
+        : `<div class="ed-card-box" style="text-align:center;padding:28px 16px;color:var(--sub);font-size:12.5px;line-height:1.45;">Ketuk salah satu bunga di kanvas atau tambahkan dari tab <strong>Bunga</strong> untuk mengatur posisi.</div>`;
     }
 
     tabBody = `
@@ -1060,10 +1069,10 @@ function renderEditorStudio() {
 
         <div class="studio-col-right">
           <div class="bq-stepper">
-            <button type="button" data-bqpanel="flowers" class="bq-step-btn ${bp === "flowers" ? "active" : ""}">1. Bunga</button>
-            <button type="button" data-bqpanel="greenery" class="bq-step-btn ${bp === "greenery" ? "active" : ""}">2. Daun</button>
-            <button type="button" data-bqpanel="wrap" class="bq-step-btn ${bp === "wrap" ? "active" : ""}">3. Bungkus</button>
-            <button type="button" data-bqpanel="stem" class="bq-step-btn ${bp === "stem" ? "active" : ""}">4. Atur</button>
+            <button type="button" data-bqpanel="flowers" class="bq-step-btn ${bp === "flowers" ? "active" : ""}">Bunga</button>
+            <button type="button" data-bqpanel="greenery" class="bq-step-btn ${bp === "greenery" ? "active" : ""}">Daun</button>
+            <button type="button" data-bqpanel="wrap" class="bq-step-btn ${bp === "wrap" ? "active" : ""}">Bungkus</button>
+            <button type="button" data-bqpanel="stem" class="bq-step-btn ${bp === "stem" ? "active" : ""}">Atur</button>
           </div>
           <div class="bq-panel-scroll">${rightPanelHtml}</div>
         </div>
@@ -1700,28 +1709,34 @@ function renderEditorStudio() {
   stage.innerHTML = `
     <div class="stationery-card studio-fixed-shell">
       <div class="atelier-header">
-        <div class="atelier-eyebrow">Studio Pembuat Kado</div>
-        <h1 class="card-title" style="font-size:28px;margin-bottom:0;">Rangkai Surat &amp; Buketmu</h1>
+        <h1 class="card-title">Rangkai Surat &amp; Buketmu</h1>
+        <p class="atelier-subtitle">Susun bunga, tulis surat, dan atur tema kado sebelum dibagikan.</p>
       </div>
 
       <div class="ed-tabs" role="tablist" aria-label="Menu Studio">
-        <button type="button" data-edtab="bouquet" class="ed-tab ${tab === "bouquet" ? "active" : ""}"><span class="tab-num">1</span><span>Buket</span></button>
-        <button type="button" data-edtab="letter" class="ed-tab ${tab === "letter" ? "active" : ""}"><span class="tab-num">2</span><span>Surat</span></button>
-        <button type="button" data-edtab="theme" class="ed-tab ${tab === "theme" ? "active" : ""}"><span class="tab-num">3</span><span>Tema</span></button>
-        <button type="button" data-edtab="photos" class="ed-tab ${tab === "photos" ? "active" : ""}"><span class="tab-num">4</span><span>Foto</span></button>
-        <button type="button" data-edtab="reasons" class="ed-tab ${tab === "reasons" ? "active" : ""}"><span class="tab-num">5</span><span>Alasan</span></button>
-        <button type="button" data-edtab="coupons" class="ed-tab ${tab === "coupons" ? "active" : ""}"><span class="tab-num">6</span><span>Kupon</span></button>
-        <button type="button" data-edtab="capsule" class="ed-tab ${tab === "capsule" ? "active" : ""}"><span class="tab-num">7</span><span>Kapsul</span></button>
+        <button type="button" role="tab" aria-selected="${tab === "bouquet"}" data-edtab="bouquet" class="ed-tab ${tab === "bouquet" ? "active" : ""}"><span class="tab-num">1</span><span>Buket</span></button>
+        <button type="button" role="tab" aria-selected="${tab === "letter"}" data-edtab="letter" class="ed-tab ${tab === "letter" ? "active" : ""}"><span class="tab-num">2</span><span>Surat</span></button>
+        <button type="button" role="tab" aria-selected="${tab === "theme"}" data-edtab="theme" class="ed-tab ${tab === "theme" ? "active" : ""}"><span class="tab-num">3</span><span>Tema</span></button>
+        <button type="button" role="tab" aria-selected="${tab === "photos"}" data-edtab="photos" class="ed-tab ${tab === "photos" ? "active" : ""}"><span class="tab-num">4</span><span>Foto</span></button>
+        <button type="button" role="tab" aria-selected="${tab === "reasons"}" data-edtab="reasons" class="ed-tab ${tab === "reasons" ? "active" : ""}"><span class="tab-num">5</span><span>Alasan</span></button>
+        <button type="button" role="tab" aria-selected="${tab === "coupons"}" data-edtab="coupons" class="ed-tab ${tab === "coupons" ? "active" : ""}"><span class="tab-num">6</span><span>Kupon</span></button>
+        <button type="button" role="tab" aria-selected="${tab === "capsule"}" data-edtab="capsule" class="ed-tab ${tab === "capsule" ? "active" : ""}"><span class="tab-num">7</span><span>Kapsul</span></button>
       </div>
 
       <div class="studio-body-slot">${tabBody}</div>
 
       <div class="nav-row studio-footer-bar">
-        <button id="edPreviewBtn" type="button" class="pill-btn pill-ghost-light">Preview</button>
-        <button id="edQrBtn" type="button" class="pill-btn pill-gold">Buat QR Kado ♡</button>
+        <button id="edPreviewBtn" type="button" class="pill-btn pill-ghost-light">Lihat Preview</button>
+        <button id="edQrBtn" type="button" class="pill-btn pill-gold">Simpan &amp; QR Kado</button>
       </div>
     </div>
   `;
+
+  // Keep active studio tab visible in horizontal mobile rail
+  const activeEdTab = stage.querySelector(".ed-tab.active");
+  if (activeEdTab && typeof activeEdTab.scrollIntoView === "function") {
+    activeEdTab.scrollIntoView({ behavior: "auto", block: "nearest", inline: "center" });
+  }
 
   // Wire Editor Tabs
   stage.querySelectorAll("[data-edtab]").forEach((b) => {
@@ -1754,7 +1769,7 @@ function renderEditorStudio() {
         state.data.bouquetNote = bqNoteInp.value;
         saveData();
         const mini = document.querySelector("#editorBouquetBox .bq-mini-card .font-hand");
-        if (mini) mini.textContent = (bqNoteInp.value || "Untukmu ♡").slice(0, 46) + (bqNoteInp.value.length > 46 ? "…" : "");
+        if (mini) mini.textContent = truncateWords(bqNoteInp.value || "Untukmu ♡", 44);
       });
     }
     stage.querySelectorAll("[data-wrap]").forEach((b) => {
@@ -2624,7 +2639,7 @@ function renderRecipientPage() {
     } else {
       openerHtml = `
         <div id="envTrigger" class="envelope-wrap" role="button" tabindex="0" aria-label="Buka amplop">
-          ${state.data.ldrMode !== false ? `<div class="postmark-badge">✈ LDR EXPRESS</div><div class="airmail-stamp">VIA AIR MAIL<br/>${esc((state.data.meetLabel || "10–11 JAN").slice(0, 12))}</div>` : ""}
+          ${state.data.ldrMode !== false ? `<div class="postmark-badge">✈ LDR EXPRESS</div><div class="airmail-stamp">VIA AIR MAIL<br/>${esc(truncateWords(state.data.meetLabel || "10–11 JAN", 22))}</div>` : ""}
           <div class="env-flap"></div>
           <div class="env-bottom"></div>
           <div class="wax-seal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.2-4.6-9.1-8.7C1.5 8.7 3.4 5 6.9 5c2 0 3.7 1.1 5.1 2.8C13.4 6.1 15.1 5 17.1 5c3.5 0 5.4 3.7 4 6.8-1.9 4.1-9.1 8.7-9.1 8.7z"/></svg></div>
@@ -2759,16 +2774,16 @@ function renderRecipientPage() {
         <div id="letterScrollBox" class="letter-body-box" style="font-size:${fz}px;line-height:${Math.round(fz * 1.52)}px;">
           <span id="typedOut"></span><span id="inkCursor" class="ink-cursor"></span>
         </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;">
-          <div style="display:flex;align-items:center;gap:4px;">
-            <button id="fontMinusBtn" type="button" class="pill-btn pill-ghost-light" style="padding:4px 8px;font-size:11px;">A-</button>
-            <button id="fontPlusBtn" type="button" class="pill-btn pill-ghost-light" style="padding:4px 8px;font-size:11px;">A+</button>
-            <button id="skipBtn" type="button" class="pill-btn pill-ghost-light" style="padding:4px 9px;font-size:11px;">tampilkan semua</button>
+        <div class="letter-controls-row">
+          <div class="letter-controls-group">
+            <button id="fontMinusBtn" type="button" class="pill-btn pill-ghost-light" aria-label="Perkecil huruf">A-</button>
+            <button id="fontPlusBtn" type="button" class="pill-btn pill-ghost-light" aria-label="Perbesar huruf">A+</button>
+            <button id="skipBtn" type="button" class="pill-btn pill-ghost-light">Tampilkan semua</button>
           </div>
-          <span class="font-hand" style="font-size:22px;color:var(--ink);">${esc(state.data.sender)}</span>
+          <span class="font-hand letter-sender-sig">${esc(state.data.sender)}</span>
         </div>
-        <div style="text-align:center;margin-top:10px;">
-          <button id="openPsBtn" type="button" class="pill-btn pill-gold" style="font-size:11px;padding:6px 14px;">✦ Buka Catatan P.S.</button>
+        <div style="text-align:center;margin-top:12px;">
+          <button id="openPsBtn" type="button" class="pill-btn pill-gold" style="font-size:12px;min-height:36px;padding:0 16px;">Buka Catatan P.S.</button>
         </div>
         <div class="nav-row">
           <button id="backPuzBtn" type="button" class="pill-btn pill-ghost-light">← Kembali</button>
@@ -2939,7 +2954,7 @@ function renderRecipientPage() {
               <div style="color:var(--sub);margin-top:2px;">Rute: Rindu → Pelukan Langsung</div>
             </div>
             <div style="text-align:right;">
-              <div style="font-weight:700;">${esc(meetLbl.slice(0, 12))}</div>
+              <div style="font-weight:700;">${esc(truncateWords(meetLbl, 22))}</div>
               <div style="color:var(--sub);">SEAT: SEBELAHMU</div>
             </div>
           </div>
@@ -3953,10 +3968,15 @@ document.querySelectorAll("[data-close-modal]").forEach((b) => {
 
 document.getElementById("ambienceBtn").addEventListener("click", () => {
   const order = ["flowers", "fireflies", "calm"];
-  const labels = { flowers: "✿ Kelopak", fireflies: "✦ Cahaya", calm: "○ Tenang" };
+  const labels = {
+    flowers: { icon: "✿", text: "Kelopak" },
+    fireflies: { icon: "✦", text: "Cahaya" },
+    calm: { icon: "○", text: "Tenang" }
+  };
   const next = order[(order.indexOf(state.ambienceMode) + 1) % order.length];
   state.ambienceMode = next;
-  document.getElementById("ambienceBtn").textContent = labels[next];
+  const item = labels[next];
+  document.getElementById("ambienceBtn").innerHTML = `<span aria-hidden="true">${item.icon}</span><span class="topbar-btn-text-hide-xs">${item.text}</span>`;
   initAmbient();
   chime(587.33);
 });

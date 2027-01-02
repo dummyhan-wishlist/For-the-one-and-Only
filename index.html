@@ -3,31 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>The Letter 2027 — Studio &amp; Kado Digital Romantis</title>
+  <title>For the One and Only — Studio Surat &amp; Buket Digital</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23460e1d'/%3E%3Cpath d='M16 23h32v22a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V23z' fill='%23fcf4ea'/%3E%3Cpath d='M16 23l16 12 16-12' fill='none' stroke='%23b8385c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%23e4bd7a'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=12.6" />
 </head>
 <body data-theme="burgundy">
   <!-- Ambient Candlelit Bokeh + 6 Gentle Falling Petals -->
-  <div id="ambientLayer" class="ambient-layer"></div>
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
 
   <!-- Top Bar (hidden automatically in exported recipient-only file) -->
   <header id="topBar" class="topbar">
-    <div id="creatorSwitch" class="mode-switch">
+    <div id="creatorSwitch" class="mode-switch" role="group" aria-label="Mode tampilan">
       <button id="btnModeEditor" type="button" class="mode-btn active">Studio</button>
       <button id="btnModePreview" type="button" class="mode-btn">Preview</button>
     </div>
 
-    <div style="display:flex;align-items:center;gap:6px;">
-      <button id="ambienceBtn" type="button" class="pill-btn pill-ghost-dark" style="padding:6px 10px;font-size:11px;" title="Ubah Suasana Latar">✿ Kelopak</button>
-      <button id="soundBtn" type="button" class="pill-btn pill-ghost-dark" style="padding:6px 10px;" title="Kontrol Musik &amp; Volume">
-        <span id="eqBars" class="eq-bars"><span></span><span></span><span></span></span>
-        <span id="soundLbl">45%</span>
+    <div class="topbar-actions">
+      <button id="ambienceBtn" type="button" class="pill-btn pill-ghost-dark" title="Ubah suasana latar" aria-label="Ubah suasana latar">
+        <span aria-hidden="true">✿</span>
+        <span class="topbar-btn-text-hide-xs">Kelopak</span>
       </button>
-      <button id="openQrBtn" type="button" class="pill-btn pill-gold" style="padding:7px 12px;">
+      <button id="soundBtn" type="button" class="pill-btn pill-ghost-dark" title="Kontrol musik dan volume" aria-label="Kontrol musik dan volume">
+        <span id="eqBars" class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="soundLbl">Musik</span>
+      </button>
+      <button id="openQrBtn" type="button" class="pill-btn pill-gold" aria-label="Buka QR dan simpan kado">
         <span>QR Kado</span>
       </button>
     </div>
@@ -40,34 +44,34 @@
   </main>
 
   <!-- Expanded Bouquet Card Modal -->
-  <div id="bqCardModal" class="overlay">
-    <div id="bqCardModalBox" class="modal-box bq-card-cream" style="max-width:340px;padding:26px 22px;">
-      <button id="closeBqCardBtn" type="button" class="pill-btn pill-ghost-light" style="position:absolute;top:10px;right:10px;padding:4px 9px;">&times;</button>
-      <div style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;opacity:0.75;margin-bottom:6px;">Kartu Buket</div>
-      <div id="bqCardTo" class="font-serif" style="font-size:22px;font-weight:600;margin-bottom:10px;"></div>
-      <p id="bqCardBody" class="font-hand" style="font-size:24px;line-height:1.35;margin:0 0 14px;white-space:pre-line;"></p>
+  <div id="bqCardModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="bqCardTo">
+    <div id="bqCardModalBox" class="modal-box bq-card-cream" style="max-width:340px;padding:28px 24px;">
+      <button id="closeBqCardBtn" type="button" class="pill-btn pill-ghost-light modal-close-btn" aria-label="Tutup kartu buket" style="position:absolute;top:12px;right:12px;padding:0;">&times;</button>
+      <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.7;margin-bottom:6px;">Kartu Buket</div>
+      <div id="bqCardTo" class="font-serif" style="font-size:23px;font-weight:600;margin-bottom:10px;"></div>
+      <p id="bqCardBody" class="font-hand" style="font-size:24px;line-height:1.38;margin:0 0 14px;white-space:pre-line;"></p>
       <div id="bqCardFrom" class="font-serif" style="font-style:italic;font-size:16px;opacity:0.85;"></div>
     </div>
   </div>
 
   <!-- P.S. Modal -->
-  <div id="psModal" class="overlay">
+  <div id="psModal" class="overlay" role="dialog" aria-modal="true" aria-label="Catatan Rahasia">
     <div class="modal-box">
-      <button id="closePsBtn" type="button" class="pill-btn pill-ghost-light" style="position:absolute;top:10px;right:10px;padding:5px 10px;">&times;</button>
-      <h3 class="card-title" style="font-size:24px;">Catatan Rahasia (P.S.)</h3>
-      <p class="card-sub" style="margin-bottom:10px;">terselip khusus untukmu</p>
-      <p id="psModalText" class="font-hand" style="font-size:24px;line-height:1.3;margin:0;"></p>
+      <button id="closePsBtn" type="button" class="pill-btn pill-ghost-light modal-close-btn" aria-label="Tutup catatan rahasia" style="position:absolute;top:12px;right:12px;padding:0;">&times;</button>
+      <h3 class="card-title" style="font-size:25px;">Catatan Rahasia (P.S.)</h3>
+      <p class="card-sub" style="margin-bottom:12px;">Terselip khusus untukmu</p>
+      <p id="psModalText" class="font-hand" style="font-size:24px;line-height:1.35;margin:0;"></p>
     </div>
   </div>
 
   <!-- Reply Modal -->
-  <div id="replyModal" class="overlay">
+  <div id="replyModal" class="overlay" role="dialog" aria-modal="true" aria-label="Balas Kado">
     <div class="modal-box" style="text-align:left;">
-      <button id="closeReplyBtn" type="button" class="pill-btn pill-ghost-light" style="position:absolute;top:10px;right:10px;padding:5px 10px;">&times;</button>
-      <h3 class="card-title" style="font-size:24px;">Balas Kadonya ♡</h3>
-      <p class="card-sub" style="margin-bottom:10px;">Tulis balasan singkat lalu salin untuk dikirim lewat chat.</p>
+      <button id="closeReplyBtn" type="button" class="pill-btn pill-ghost-light modal-close-btn" aria-label="Tutup balasan" style="position:absolute;top:12px;right:12px;padding:0;">&times;</button>
+      <h3 class="card-title" style="font-size:25px;">Balas Kadonya</h3>
+      <p class="card-sub" style="margin-bottom:12px;">Tulis balasan singkat lalu salin untuk dikirim lewat chat.</p>
       <textarea id="replyInput" rows="4" class="field-textarea" placeholder="Makasih banyak ya, aku suka banget sama surat dan buketnya..."></textarea>
-      <button id="copyReplyBtn" type="button" class="pill-btn pill-rose" style="width:100%;margin-top:10px;padding:10px;">Salin Balasan</button>
+      <button id="copyReplyBtn" type="button" class="pill-btn pill-rose" style="width:100%;margin-top:12px;min-height:42px;">Salin Balasan</button>
     </div>
   </div>
 
@@ -269,7 +273,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="js/assets.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/assets.js?v=12.5"></script>
+  <script src="js/app.js?v=12.5"></script>
 </body>
 </html>
