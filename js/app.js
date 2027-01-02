@@ -1161,71 +1161,8 @@ function renderEditorStudio() {
                    <span class="tape-half tape-half-r">DIBANTING ⚠</span>
                  </div>
                </div>`
-            : curOp === "suitcase"
-              ? `<div class="img-opener-stage img-opener-mini">
-                   <div class="img-opener-glow"></div>
-                   <div class="op-mech-shell op-suitcase-mech">
-                     <div class="op-suitcase-interior-glow"></div>
-                     <div class="op-rising-letter">
-                       <div class="orl-kicker">✈ LDR EXPRESS</div>
-                       <div class="orl-title">Rindu untuk ${esc(state.data.recipient)}</div>
-                     </div>
-                     <img class="op-mech-layer op-suitcase-base" src="${OPENER_ASSETS.suitcase}" alt="Preview Koper LDR" draggable="false" />
-                     <img class="op-mech-layer op-suitcase-lid" src="${OPENER_ASSETS.suitcase}" alt="" aria-hidden="true" draggable="false" />
-                     <div class="op-suitcase-badge font-hand">✈ ${esc(state.data.recipient)}</div>
-                   </div>
-                 </div>`
-              : curOp === "bottle"
-                ? `<div class="img-opener-stage img-opener-mini">
-                     <div class="img-opener-glow"></div>
-                     <div class="op-mech-shell op-bottle-mech">
-                       <div class="op-rising-letter">
-                         <div class="orl-kicker">Pesan Dalam Botol</div>
-                         <div class="orl-title">Dari ${esc(state.data.sender)}</div>
-                       </div>
-                       <img class="op-mech-layer op-bottle-body" src="${OPENER_ASSETS.bottle}" alt="Preview Botol Pesan" draggable="false" />
-                       <img class="op-mech-layer op-bottle-cork" src="${OPENER_ASSETS.bottle}" alt="" aria-hidden="true" draggable="false" />
-                       <div class="op-bottle-pulse"></div>
-                     </div>
-                   </div>`
-                : curOp === "diary"
-                  ? `<div class="img-opener-stage img-opener-mini">
-                       <div class="img-opener-glow"></div>
-                       <div class="op-mech-shell op-diary-mech">
-                         <div class="op-diary-spread">
-                           <div class="op-diary-spread-title">Untuk ${esc(state.data.recipient)}</div>
-                           <div class="op-diary-spread-body">${esc(truncateWords(state.data.letterBody || "Sebuah cerita kecil yang aku simpan khusus untukmu.", 58))}</div>
-                           <div class="op-diary-spread-sig">${esc(state.data.sender)}</div>
-                         </div>
-                         <div class="op-diary-cover">
-                           <img class="img-opener-art" src="${OPENER_ASSETS.diary}" alt="Preview Buku Harian" draggable="false" />
-                           <div class="op-diary-plaque">
-                             <div class="font-serif" style="color:#f4d89f;font-size:11px;font-weight:600;line-height:1.15;">${esc(state.data.recipient)}</div>
-                             <div class="font-hand" style="color:rgba(252,244,234,0.86);font-size:10px;">${esc(state.data.sender)}</div>
-                           </div>
-                           <div class="op-diary-lock-glow"></div>
-                         </div>
-                       </div>
-                     </div>`
-                  : curOp === "cassette"
-                    ? `<div class="img-opener-stage img-opener-mini">
-                         <div class="img-opener-glow"></div>
-                         <div class="op-mech-shell op-cassette-mech">
-                           <div class="op-cassette-notes" aria-hidden="true">♪ ♫ ♪</div>
-                           <div class="op-rising-letter">
-                             <div class="orl-kicker">Side A • Mixtape</div>
-                             <div class="orl-title">Untuk ${esc(state.data.recipient)}</div>
-                           </div>
-                           <img class="img-opener-art" src="${OPENER_ASSETS.cassette}" alt="Preview Kaset Mixtape" draggable="false" />
-                           <div class="op-cassette-label-pill">
-                             <div class="oc-side">SIDE A • MIXTAPE</div>
-                             <div class="oc-name">For ${esc(state.data.recipient)}</div>
-                           </div>
-                           <span class="op-cassette-reel-ring l"></span>
-                           <span class="op-cassette-reel-ring r"></span>
-                           <div class="op-cassette-door"></div>
-                         </div>
-                       </div>`
+            : ["suitcase", "bottle", "diary", "cassette"].includes(curOp)
+              ? renderMechanicalOpener(curOp, state.data, true)
                     : `<div class="mini-env">
                          ${state.data.ldrMode !== false ? `<div class="mini-env-air">AIR MAIL</div>` : ""}
                          <div class="mini-env-seal">♡</div>
@@ -2594,80 +2531,19 @@ function renderRecipientPage() {
     } else if (op === "suitcase") {
       subLabel = "Koper penuh rindu baru saja mendarat! Ketuk untuk membukanya";
       btnLabel = "Buka Koper LDR";
-      openerHtml = `
-        <div id="envTrigger" class="img-opener-stage img-opener-full" role="button" tabindex="0" aria-label="Buka koper LDR">
-          <div class="img-opener-glow"></div>
-          <div class="op-mech-shell op-suitcase-mech">
-            <div class="op-suitcase-interior-glow"></div>
-            <div class="op-rising-letter">
-              <div class="orl-kicker">✈ LDR EXPRESS</div>
-              <div class="orl-title">Rindu untuk ${esc(state.data.recipient)}</div>
-            </div>
-            <img class="op-mech-layer op-suitcase-base" src="${OPENER_ASSETS.suitcase}" alt="Koper LDR" draggable="false" />
-            <img class="op-mech-layer op-suitcase-lid" src="${OPENER_ASSETS.suitcase}" alt="" aria-hidden="true" draggable="false" />
-            <div class="op-suitcase-badge font-hand" style="font-size:13.5px;">✈ ${esc(state.data.recipient)}</div>
-          </div>
-        </div>`;
+      openerHtml = `<div id="envTrigger" class="op-v2-trigger" role="button" tabindex="0" aria-label="Buka koper LDR">${renderMechanicalOpener("suitcase", state.data, false)}</div>`;
     } else if (op === "bottle") {
       subLabel = "Sebuah pesan dalam botol terdampar untukmu. Ketuk untuk membuka gabusnya";
       btnLabel = "Buka Botol Pesan";
-      openerHtml = `
-        <div id="envTrigger" class="img-opener-stage img-opener-full" role="button" tabindex="0" aria-label="Buka botol pesan">
-          <div class="img-opener-glow"></div>
-          <div class="op-mech-shell op-bottle-mech">
-            <div class="op-rising-letter">
-              <div class="orl-kicker">Pesan Dalam Botol</div>
-              <div class="orl-title">Surat dari ${esc(state.data.sender)}</div>
-            </div>
-            <img class="op-mech-layer op-bottle-body" src="${OPENER_ASSETS.bottle}" alt="Botol Pesan" draggable="false" />
-            <img class="op-mech-layer op-bottle-cork" src="${OPENER_ASSETS.bottle}" alt="" aria-hidden="true" draggable="false" />
-            <div class="op-bottle-pulse"></div>
-          </div>
-        </div>`;
+      openerHtml = `<div id="envTrigger" class="op-v2-trigger" role="button" tabindex="0" aria-label="Buka botol pesan">${renderMechanicalOpener("bottle", state.data, false)}</div>`;
     } else if (op === "diary") {
       subLabel = "Jurnal cerita kita siap dibuka. Ketuk gembok hatinya";
       btnLabel = "Buka Buku Harian";
-      openerHtml = `
-        <div id="envTrigger" class="img-opener-stage img-opener-full" role="button" tabindex="0" aria-label="Buka buku harian">
-          <div class="img-opener-glow"></div>
-          <div class="op-mech-shell op-diary-mech">
-            <div class="op-diary-spread">
-              <div class="op-diary-spread-title">Untuk ${esc(state.data.recipient)}</div>
-              <div class="op-diary-spread-body">${esc(truncateWords(state.data.letterBody || "Sebuah cerita kecil yang aku simpan khusus untukmu.", 72))}</div>
-              <div class="op-diary-spread-sig">${esc(state.data.sender)}</div>
-            </div>
-            <div class="op-diary-cover">
-              <img class="img-opener-art" src="${OPENER_ASSETS.diary}" alt="Buku Harian" draggable="false" />
-              <div class="op-diary-plaque">
-                <div class="font-serif" style="color:#f4d89f;font-size:15px;font-weight:600;line-height:1.15;">${esc(state.data.recipient)}</div>
-                <div class="font-hand" style="color:rgba(252,244,234,0.88);font-size:13px;margin-top:2px;">dari ${esc(state.data.sender)}</div>
-              </div>
-              <div class="op-diary-lock-glow"></div>
-            </div>
-          </div>
-        </div>`;
+      openerHtml = `<div id="envTrigger" class="op-v2-trigger" role="button" tabindex="0" aria-label="Buka buku harian">${renderMechanicalOpener("diary", state.data, false)}</div>`;
     } else if (op === "cassette") {
       subLabel = "Kaset kenangan khusus untukmu. Ketuk untuk memutar Side A";
       btnLabel = "Putar Kaset Mixtape";
-      openerHtml = `
-        <div id="envTrigger" class="img-opener-stage img-opener-full" role="button" tabindex="0" aria-label="Putar kaset mixtape">
-          <div class="img-opener-glow"></div>
-          <div class="op-mech-shell op-cassette-mech">
-            <div class="op-cassette-notes" aria-hidden="true">♪ ♫ ♪</div>
-            <div class="op-rising-letter">
-              <div class="orl-kicker">Side A • Love Mixtape</div>
-              <div class="orl-title">Untuk ${esc(state.data.recipient)}</div>
-            </div>
-            <img class="img-opener-art" src="${OPENER_ASSETS.cassette}" alt="Kaset Mixtape" draggable="false" />
-            <div class="op-cassette-label-pill">
-              <div class="oc-side">SIDE A • LOVE MIXTAPE</div>
-              <div class="oc-name">For ${esc(state.data.recipient)}</div>
-            </div>
-            <span class="op-cassette-reel-ring l"></span>
-            <span class="op-cassette-reel-ring r"></span>
-            <div class="op-cassette-door"></div>
-          </div>
-        </div>`;
+      openerHtml = `<div id="envTrigger" class="op-v2-trigger" role="button" tabindex="0" aria-label="Putar kaset mixtape">${renderMechanicalOpener("cassette", state.data, false)}</div>`;
     } else {
       openerHtml = `
         <div id="envTrigger" class="envelope-wrap" role="button" tabindex="0" aria-label="Buka amplop">
