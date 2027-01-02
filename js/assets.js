@@ -284,7 +284,7 @@ const OPENER_ASSETS = {
   shipLid: "assets/openers/ship-lid.webp",
   suitcase: "assets/openers/suitcase-base.webp",
   suitcaseBase: "assets/openers/suitcase-base.webp",
-  suitcaseLid: "assets/openers/suitcase-lid.webp",
+  suitcaseLid: "assets/openers/suitcase-lid.webp?v=12.10",
   bottle: "assets/openers/bottle.webp",
   bottleBody: "assets/openers/bottle-body.webp",
   bottleCork: "assets/openers/bottle-cork.webp",

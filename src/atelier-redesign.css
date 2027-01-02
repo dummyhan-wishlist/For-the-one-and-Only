@@ -776,20 +776,24 @@ label[for] {
 
 .opened .wc-sc-lid,
 .test-open .wc-sc-lid {
-  transform: translate(-50%, -44px) rotate(-13deg) scale(0.95);
+  z-index: 3;
+  transform: translate(-50%, -52px) rotate(-13deg) scale(0.92);
 }
 
 .test-open .is-mini .wc-sc-lid {
-  transform: translate(-50%, -32px) rotate(-12deg) scale(0.94);
+  z-index: 3;
+  transform: translate(-50%, -38px) rotate(-12deg) scale(0.9);
 }
 
 .opened .wc-sc-letter,
 .test-open .wc-sc-letter {
+  z-index: 6;
   opacity: 1;
   transform: translate(-50%, -26px) rotate(-1.5deg) scale(1);
 }
 
 .test-open .is-mini .wc-sc-letter {
+  z-index: 6;
   transform: translate(-50%, -18px) rotate(-1.5deg) scale(0.96);
 }
 
@@ -945,11 +949,12 @@ label[for] {
 
 .wc-dy-cover-wrap {
   position: relative;
-  height: 92%;
+  height: 75%;
   aspect-ratio: 503 / 640;
+  margin-top: -5%;
   z-index: 5;
   transform-origin: left center;
-  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease 180ms;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease 140ms;
 }
 
 .wc-dy-cover-img {
