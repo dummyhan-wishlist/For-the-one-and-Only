@@ -561,7 +561,491 @@ label[for] {
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42) !important;
 }
 
-/* 11. Respect Reduced Motion Globally */
+/* 11. Topbar 3-Dot More Menu & Reset Cache Dropdown */
+.more-menu-wrap {
+  position: relative;
+}
+
+.topbar .more-menu-btn {
+  min-width: 36px;
+  width: 36px;
+  padding: 0 !important;
+}
+
+@media (max-width: 560px) {
+  .topbar .more-menu-btn {
+    min-width: 34px;
+    width: 34px;
+  }
+}
+
+.more-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 236px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  transform-origin: top right;
+  pointer-events: none;
+  z-index: 160;
+  transition: opacity 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.more-menu-dropdown.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.more-menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 11px;
+  padding: 10px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.more-menu-item:hover {
+  background: color-mix(in srgb, var(--rose-deep) 10%, transparent);
+}
+
+.more-menu-item.danger {
+  color: var(--rose-deep);
+}
+
+.more-menu-item strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.more-menu-item small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--sub);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+/* 12. Integrated 3D Mechanical Opener Animations (Cassette, Diary, Bottle, Suitcase) */
+.img-opener-stage {
+  perspective: 960px !important;
+  overflow: visible !important;
+}
+
+.op-mech-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.op-mech-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Shared rising letter card inside openers — completely hidden until opened */
+.op-rising-letter {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 6;
+  min-width: 132px;
+  max-width: 210px;
+  padding: 9px 13px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f6e7d4 100%);
+  border: 1.5px solid #d5ab6a;
+  color: #3f121e;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6%) scale(0.62);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease;
+}
+
+.img-opener-mini .op-rising-letter {
+  min-width: 112px;
+  max-width: 168px;
+  padding: 6px 10px;
+}
+
+.op-rising-letter .orl-kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+
+.op-rising-letter .orl-title {
+  font-family: var(--font-hand);
+  font-size: 16px;
+  line-height: 1.18;
+  margin-top: 2px;
+  color: #3f121e;
+}
+
+.img-opener-mini .op-rising-letter .orl-title {
+  font-size: 13px;
+}
+
+/* --- A. CASSETTE MIXTAPE (Clear label + 3D acrylic deck door + spinning reels + ejecting liner) --- */
+.op-cassette-mech {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.op-cassette-label-pill {
+  position: absolute;
+  top: 28.5%;
+  left: 55.5%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 56%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(253, 247, 236, 0.94);
+  border: 1px solid rgba(138, 86, 58, 0.25);
+  box-shadow: 0 2px 6px rgba(32, 10, 16, 0.18);
+  text-align: center;
+  pointer-events: none;
+}
+
+.img-opener-mini .op-cassette-label-pill {
+  top: 29%;
+  padding: 2px 6px;
+}
+
+.op-cassette-label-pill .oc-side {
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8c3d52;
+  line-height: 1.1;
+}
+
+.op-cassette-label-pill .oc-name {
+  font-family: var(--font-hand);
+  font-size: 15px;
+  font-weight: 700;
+  color: #3b101d;
+  line-height: 1.08;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.img-opener-mini .op-cassette-label-pill .oc-side {
+  font-size: 6.5px;
+}
+
+.img-opener-mini .op-cassette-label-pill .oc-name {
+  font-size: 12px;
+}
+
+.op-cassette-mech .op-cassette-reel-ring {
+  top: 48.5%;
+  width: 24px;
+  height: 24px;
+  border: 2.5px dashed rgba(240, 200, 126, 0.95);
+  box-shadow: 0 0 8px rgba(240, 200, 126, 0.45);
+  opacity: 0.65;
+}
+
+.img-opener-mini .op-cassette-mech .op-cassette-reel-ring {
+  width: 17px;
+  height: 17px;
+}
+
+.op-cassette-mech .op-cassette-reel-ring.l { left: 42.5%; }
+.op-cassette-mech .op-cassette-reel-ring.r { left: 68.5%; }
+
+.op-cassette-door {
+  position: absolute;
+  inset: 14% 9% 14% 21%;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 240, 210, 0.34);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(235, 195, 130, 0.12) 100%);
+  transform-origin: center bottom;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease;
+}
+
+.op-cassette-notes {
+  position: absolute;
+  top: 16%;
+  left: 55%;
+  z-index: 7;
+  font-size: 15px;
+  color: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0);
+  transition: opacity 350ms ease, transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opened .op-cassette-mech,
+.test-open .op-cassette-mech {
+  transform: translateY(10px) scale(1.03);
+}
+
+.opened .op-cassette-door,
+.test-open .op-cassette-door {
+  opacity: 0.9;
+  transform: rotateX(-64deg) translateY(8px);
+}
+
+.opened .op-cassette-mech .op-rising-letter,
+.test-open .op-cassette-mech .op-rising-letter {
+  opacity: 1;
+  transform: translate(-50%, -118%) rotate(-1.5deg) scale(1);
+}
+
+.opened .op-cassette-notes,
+.test-open .op-cassette-notes {
+  opacity: 1;
+  transform: translate(-50%, -36px);
+}
+
+/* --- B. DIARY (True 3D Hardcover Book Swing Open — Letter Inside, Never Behind!) --- */
+.op-diary-mech {
+  perspective: 980px;
+}
+
+.op-diary-spread {
+  position: absolute;
+  top: 10%;
+  left: 24%;
+  width: 54%;
+  height: 78%;
+  z-index: 2;
+  border-radius: 4px 12px 12px 4px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0px, transparent 15px, rgba(160, 118, 86, 0.14) 15px, rgba(160, 118, 86, 0.14) 16px),
+    linear-gradient(90deg, #e7d4ba 0%, #fdf6ea 14%, #fffaf2 100%);
+  border: 1.5px solid #c9a165;
+  box-shadow: inset 6px 0 12px rgba(72, 24, 34, 0.16), 0 10px 24px rgba(0, 0, 0, 0.34);
+  padding: 12px 10px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
+  transition: opacity 320ms ease 120ms, transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-opener-mini .op-diary-spread {
+  padding: 8px 8px 8px 10px;
+}
+
+.op-diary-spread-title {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: #461220;
+  line-height: 1.15;
+}
+
+.op-diary-spread-body {
+  font-family: var(--font-hand);
+  font-size: 12.5px;
+  line-height: 1.25;
+  color: #5c2835;
+  margin-top: 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.op-diary-spread-sig {
+  font-family: var(--font-hand);
+  font-size: 11.5px;
+  color: #8c3d52;
+  margin-top: auto;
+  text-align: right;
+}
+
+.img-opener-mini .op-diary-spread-title { font-size: 10.5px; }
+.img-opener-mini .op-diary-spread-body { font-size: 10px; -webkit-line-clamp: 3; }
+.img-opener-mini .op-diary-spread-sig { font-size: 9.5px; }
+
+.op-diary-cover {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 24% center;
+  transform-style: preserve-3d;
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), filter 420ms ease;
+}
+
+.op-diary-cover .op-diary-plaque {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.opened .op-diary-cover,
+.test-open .op-diary-cover {
+  transform: translateX(8%) rotateY(-136deg);
+  filter: brightness(0.86);
+}
+
+.opened .op-diary-spread,
+.test-open .op-diary-spread {
+  opacity: 1;
+  transform: translateX(12%) scale(1.06);
+  z-index: 5;
+}
+
+.opened .op-diary-lock-glow,
+.test-open .op-diary-lock-glow {
+  opacity: 0;
+  animation: none;
+}
+
+/* --- C. BOTTLE (Cork physically pops off + scroll rises out of neck!) --- */
+.op-bottle-mech {
+  animation: bottleFloat 3.4s ease-in-out infinite;
+}
+
+.op-bottle-cork {
+  clip-path: inset(0 0 79% 0);
+  z-index: 5;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.32));
+  transition: transform 640ms cubic-bezier(0.2, 0.9, 0.25, 1.15), opacity 420ms ease;
+}
+
+.op-bottle-body {
+  clip-path: inset(21% 0 0 0);
+  z-index: 4;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.42));
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opened .op-bottle-mech,
+.test-open .op-bottle-mech {
+  animation: none;
+}
+
+.opened .op-bottle-cork,
+.test-open .op-bottle-cork {
+  transform: translate(38px, -50px) rotate(44deg);
+}
+
+.img-opener-mini .opened .op-bottle-cork,
+.test-open .img-opener-mini .op-bottle-cork {
+  transform: translate(26px, -36px) rotate(42deg);
+}
+
+.opened .op-bottle-body,
+.test-open .op-bottle-body {
+  transform: translateY(8px) rotate(-3deg);
+}
+
+.opened .op-bottle-pulse,
+.test-open .op-bottle-pulse {
+  opacity: 0;
+  animation: none;
+}
+
+.opened .op-bottle-mech .op-rising-letter,
+.test-open .op-bottle-mech .op-rising-letter {
+  opacity: 1;
+  transform: translate(-50%, -118%) scale(1);
+}
+
+/* --- D. SUITCASE (Upper lid unlatches & swings open + golden interior glow + letter rises!) --- */
+.op-suitcase-lid {
+  clip-path: inset(0 0 58% 0);
+  z-index: 5;
+  transform-origin: 50% 42%;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.op-suitcase-base {
+  clip-path: inset(42% 0 0 0);
+  z-index: 4;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.42));
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.op-suitcase-interior-glow {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 68%;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 224, 152, 0.92) 0%, rgba(240, 180, 96, 0.45) 55%, transparent 80%);
+  transform: translate(-50%, -50%) scaleX(0.4);
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 420ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opened .op-suitcase-lid,
+.test-open .op-suitcase-lid {
+  transform: translateY(-20px) rotateX(58deg) scale(0.95);
+}
+
+.opened .op-suitcase-base,
+.test-open .op-suitcase-base {
+  transform: translateY(6px);
+}
+
+.opened .op-suitcase-interior-glow,
+.test-open .op-suitcase-interior-glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scaleX(1.08);
+}
+
+.opened .op-suitcase-mech .op-rising-letter,
+.test-open .op-suitcase-mech .op-rising-letter {
+  opacity: 1;
+  transform: translate(-50%, -98%) rotate(-2deg) scale(1);
+}
+
+.opened .op-suitcase-badge,
+.test-open .op-suitcase-badge {
+  transform: rotate(5deg) translateY(6px);
+}
+
+/* 13. Respect Reduced Motion Globally */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

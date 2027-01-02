@@ -1164,45 +1164,66 @@ function renderEditorStudio() {
             : curOp === "suitcase"
               ? `<div class="img-opener-stage img-opener-mini">
                    <div class="img-opener-glow"></div>
-                   <div class="img-opener-peek"><span style="color:var(--rose-deep);">✈</span> <span class="font-hand" style="color:var(--ink);">Rindu untuk ${esc(state.data.recipient)}</span></div>
-                   <div class="img-opener-art-wrap op-art-suitcase">
-                     <img class="img-opener-art" src="${OPENER_ASSETS.suitcase}" alt="Preview Koper LDR" draggable="false" />
+                   <div class="op-mech-shell op-suitcase-mech">
+                     <div class="op-suitcase-interior-glow"></div>
+                     <div class="op-rising-letter">
+                       <div class="orl-kicker">✈ LDR EXPRESS</div>
+                       <div class="orl-title">Rindu untuk ${esc(state.data.recipient)}</div>
+                     </div>
+                     <img class="op-mech-layer op-suitcase-base" src="${OPENER_ASSETS.suitcase}" alt="Preview Koper LDR" draggable="false" />
+                     <img class="op-mech-layer op-suitcase-lid" src="${OPENER_ASSETS.suitcase}" alt="" aria-hidden="true" draggable="false" />
                      <div class="op-suitcase-badge font-hand">✈ ${esc(state.data.recipient)}</div>
                    </div>
                  </div>`
               : curOp === "bottle"
                 ? `<div class="img-opener-stage img-opener-mini">
                      <div class="img-opener-glow"></div>
-                     <div class="img-opener-peek"><span style="color:var(--rose-deep);">♡</span> <span class="font-hand" style="color:var(--ink);">Dari ${esc(state.data.sender)}</span></div>
-                     <div class="img-opener-art-wrap op-art-bottle">
-                       <img class="img-opener-art" src="${OPENER_ASSETS.bottle}" alt="Preview Botol Pesan" draggable="false" />
+                     <div class="op-mech-shell op-bottle-mech">
+                       <div class="op-rising-letter">
+                         <div class="orl-kicker">Pesan Dalam Botol</div>
+                         <div class="orl-title">Dari ${esc(state.data.sender)}</div>
+                       </div>
+                       <img class="op-mech-layer op-bottle-body" src="${OPENER_ASSETS.bottle}" alt="Preview Botol Pesan" draggable="false" />
+                       <img class="op-mech-layer op-bottle-cork" src="${OPENER_ASSETS.bottle}" alt="" aria-hidden="true" draggable="false" />
                        <div class="op-bottle-pulse"></div>
                      </div>
                    </div>`
                 : curOp === "diary"
                   ? `<div class="img-opener-stage img-opener-mini">
                        <div class="img-opener-glow"></div>
-                       <div class="img-opener-peek"><span style="color:var(--rose-deep);">✦</span> <span class="font-hand" style="color:var(--ink);">Bab Baru Untukmu</span></div>
-                       <div class="img-opener-art-wrap op-art-diary">
-                         <img class="img-opener-art" src="${OPENER_ASSETS.diary}" alt="Preview Buku Harian" draggable="false" />
-                         <div class="op-diary-plaque">
-                           <div class="font-serif" style="color:#f4d89f;font-size:11px;font-weight:600;line-height:1.15;">${esc(state.data.recipient)}</div>
-                           <div class="font-hand" style="color:rgba(252,244,234,0.86);font-size:10px;">${esc(state.data.sender)}</div>
+                       <div class="op-mech-shell op-diary-mech">
+                         <div class="op-diary-spread">
+                           <div class="op-diary-spread-title">Untuk ${esc(state.data.recipient)}</div>
+                           <div class="op-diary-spread-body">${esc(truncateWords(state.data.letterBody || "Sebuah cerita kecil yang aku simpan khusus untukmu.", 58))}</div>
+                           <div class="op-diary-spread-sig">${esc(state.data.sender)}</div>
                          </div>
-                         <div class="op-diary-lock-glow"></div>
+                         <div class="op-diary-cover">
+                           <img class="img-opener-art" src="${OPENER_ASSETS.diary}" alt="Preview Buku Harian" draggable="false" />
+                           <div class="op-diary-plaque">
+                             <div class="font-serif" style="color:#f4d89f;font-size:11px;font-weight:600;line-height:1.15;">${esc(state.data.recipient)}</div>
+                             <div class="font-hand" style="color:rgba(252,244,234,0.86);font-size:10px;">${esc(state.data.sender)}</div>
+                           </div>
+                           <div class="op-diary-lock-glow"></div>
+                         </div>
                        </div>
                      </div>`
                   : curOp === "cassette"
                     ? `<div class="img-opener-stage img-opener-mini">
                          <div class="img-opener-glow"></div>
-                         <div class="img-opener-peek"><span style="color:var(--rose-deep);">♪</span> <span class="font-hand" style="color:var(--ink);">Side A — Love Song</span></div>
-                         <div class="img-opener-art-wrap op-art-cassette">
+                         <div class="op-mech-shell op-cassette-mech">
+                           <div class="op-cassette-notes" aria-hidden="true">♪ ♫ ♪</div>
+                           <div class="op-rising-letter">
+                             <div class="orl-kicker">Side A • Mixtape</div>
+                             <div class="orl-title">Untuk ${esc(state.data.recipient)}</div>
+                           </div>
                            <img class="img-opener-art" src="${OPENER_ASSETS.cassette}" alt="Preview Kaset Mixtape" draggable="false" />
-                           <div class="op-cassette-hand">
-                             <div class="font-hand" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">For ${esc(state.data.recipient)}</div>
+                           <div class="op-cassette-label-pill">
+                             <div class="oc-side">SIDE A • MIXTAPE</div>
+                             <div class="oc-name">For ${esc(state.data.recipient)}</div>
                            </div>
                            <span class="op-cassette-reel-ring l"></span>
                            <span class="op-cassette-reel-ring r"></span>
+                           <div class="op-cassette-door"></div>
                          </div>
                        </div>`
                     : `<div class="mini-env">
@@ -1984,8 +2005,11 @@ function renderEditorStudio() {
     const liveOp = document.getElementById("liveOpenerPreview");
     if (liveOp) {
       liveOp.addEventListener("click", () => {
-        liveOp.classList.toggle("test-open");
-        chime(liveOp.classList.contains("test-open") ? 659.25 : 523.25);
+        const isOpen = liveOp.classList.toggle("test-open");
+        const ctaSpan = liveOp.querySelector(".live-stage-cta span");
+        if (ctaSpan) ctaSpan.textContent = isOpen ? "Ketuk untuk tutup kembali" : "Ketuk untuk uji buka";
+        if (isOpen) spawnSparkleBurst(liveOp, 50, 46);
+        chime(isOpen ? 659.25 : 523.25);
       });
     }
     stage.querySelectorAll("[data-opener]").forEach((b) => {
@@ -2573,12 +2597,14 @@ function renderRecipientPage() {
       openerHtml = `
         <div id="envTrigger" class="img-opener-stage img-opener-full" role="button" tabindex="0" aria-label="Buka koper LDR">
           <div class="img-opener-glow"></div>
-          <div class="img-opener-peek">
-            <span style="color:var(--rose-deep);">✈</span>
-            <span class="font-hand" style="font-size:15px;color:var(--ink);">Isi: Rindu untuk ${esc(state.data.recipient)}</span>
-          </div>
-          <div class="img-opener-art-wrap op-art-suitcase">
-            <img class="img-opener-art" src="${OPENER_ASSETS.suitcase}" alt="Koper LDR" draggable="false" />
+          <div class="op-mech-shell op-suitcase-mech">
+            <div class="op-suitcase-interior-glow"></div>
+            <div class="op-rising-letter">
+              <div class="orl-kicker">✈ LDR EXPRESS</div>
+              <div class="orl-title">Rindu untuk ${esc(state.data.recipient)}</div>
+            </div>
+            <img class="op-mech-layer op-suitcase-base" src="${OPENER_ASSETS.suitcase}" alt="Koper LDR" draggable="false" />
+            <img class="op-mech-layer op-suitcase-lid" src="${OPENER_ASSETS.suitcase}" alt="" aria-hidden="true" draggable="false" />
             <div class="op-suitcase-badge font-hand" style="font-size:13.5px;">✈ ${esc(state.data.recipient)}</div>
           </div>
         </div>`;
@@ -2588,12 +2614,13 @@ function renderRecipientPage() {
       openerHtml = `
         <div id="envTrigger" class="img-opener-stage img-opener-full" role="button" tabindex="0" aria-label="Buka botol pesan">
           <div class="img-opener-glow"></div>
-          <div class="img-opener-peek">
-            <span style="color:var(--rose-deep);">♡</span>
-            <span class="font-hand" style="font-size:15px;color:var(--ink);">Surat dari ${esc(state.data.sender)}</span>
-          </div>
-          <div class="img-opener-art-wrap op-art-bottle">
-            <img class="img-opener-art" src="${OPENER_ASSETS.bottle}" alt="Botol Pesan" draggable="false" />
+          <div class="op-mech-shell op-bottle-mech">
+            <div class="op-rising-letter">
+              <div class="orl-kicker">Pesan Dalam Botol</div>
+              <div class="orl-title">Surat dari ${esc(state.data.sender)}</div>
+            </div>
+            <img class="op-mech-layer op-bottle-body" src="${OPENER_ASSETS.bottle}" alt="Botol Pesan" draggable="false" />
+            <img class="op-mech-layer op-bottle-cork" src="${OPENER_ASSETS.bottle}" alt="" aria-hidden="true" draggable="false" />
             <div class="op-bottle-pulse"></div>
           </div>
         </div>`;
@@ -2603,17 +2630,20 @@ function renderRecipientPage() {
       openerHtml = `
         <div id="envTrigger" class="img-opener-stage img-opener-full" role="button" tabindex="0" aria-label="Buka buku harian">
           <div class="img-opener-glow"></div>
-          <div class="img-opener-peek">
-            <span style="color:var(--rose-deep);">✦</span>
-            <span class="font-hand" style="font-size:15px;color:var(--ink);">Bab Baru Untukmu</span>
-          </div>
-          <div class="img-opener-art-wrap op-art-diary">
-            <img class="img-opener-art" src="${OPENER_ASSETS.diary}" alt="Buku Harian" draggable="false" />
-            <div class="op-diary-plaque">
-              <div class="font-serif" style="color:#f4d89f;font-size:15px;font-weight:600;line-height:1.15;">${esc(state.data.recipient)}</div>
-              <div class="font-hand" style="color:rgba(252,244,234,0.88);font-size:13px;margin-top:2px;">dari ${esc(state.data.sender)}</div>
+          <div class="op-mech-shell op-diary-mech">
+            <div class="op-diary-spread">
+              <div class="op-diary-spread-title">Untuk ${esc(state.data.recipient)}</div>
+              <div class="op-diary-spread-body">${esc(truncateWords(state.data.letterBody || "Sebuah cerita kecil yang aku simpan khusus untukmu.", 72))}</div>
+              <div class="op-diary-spread-sig">${esc(state.data.sender)}</div>
             </div>
-            <div class="op-diary-lock-glow"></div>
+            <div class="op-diary-cover">
+              <img class="img-opener-art" src="${OPENER_ASSETS.diary}" alt="Buku Harian" draggable="false" />
+              <div class="op-diary-plaque">
+                <div class="font-serif" style="color:#f4d89f;font-size:15px;font-weight:600;line-height:1.15;">${esc(state.data.recipient)}</div>
+                <div class="font-hand" style="color:rgba(252,244,234,0.88);font-size:13px;margin-top:2px;">dari ${esc(state.data.sender)}</div>
+              </div>
+              <div class="op-diary-lock-glow"></div>
+            </div>
           </div>
         </div>`;
     } else if (op === "cassette") {
@@ -2622,18 +2652,20 @@ function renderRecipientPage() {
       openerHtml = `
         <div id="envTrigger" class="img-opener-stage img-opener-full" role="button" tabindex="0" aria-label="Putar kaset mixtape">
           <div class="img-opener-glow"></div>
-          <div class="img-opener-peek">
-            <span style="color:var(--rose-deep);">♪</span>
-            <span class="font-hand" style="font-size:15px;color:var(--ink);">Side A — Untuk ${esc(state.data.recipient)}</span>
-          </div>
-          <div class="img-opener-art-wrap op-art-cassette">
+          <div class="op-mech-shell op-cassette-mech">
+            <div class="op-cassette-notes" aria-hidden="true">♪ ♫ ♪</div>
+            <div class="op-rising-letter">
+              <div class="orl-kicker">Side A • Love Mixtape</div>
+              <div class="orl-title">Untuk ${esc(state.data.recipient)}</div>
+            </div>
             <img class="img-opener-art" src="${OPENER_ASSETS.cassette}" alt="Kaset Mixtape" draggable="false" />
-            <div class="op-cassette-hand">
-              <div style="font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:#7f4e58;margin-bottom:1px;">SIDE A • LOVE MIXTAPE</div>
-              <div class="font-hand" style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">For ${esc(state.data.recipient)}</div>
+            <div class="op-cassette-label-pill">
+              <div class="oc-side">SIDE A • LOVE MIXTAPE</div>
+              <div class="oc-name">For ${esc(state.data.recipient)}</div>
             </div>
             <span class="op-cassette-reel-ring l"></span>
             <span class="op-cassette-reel-ring r"></span>
+            <div class="op-cassette-door"></div>
           </div>
         </div>`;
     } else {
@@ -2665,9 +2697,16 @@ function renderRecipientPage() {
       spawnSparkleBurst(box, 50, 45);
       toggleSound(true, true);
       chime(659.25);
-      setTimeout(() => goPage("puzzle"), 760);
+      setTimeout(() => goPage("puzzle"), 1050);
     };
-    document.getElementById("envTrigger").addEventListener("click", openIt);
+    const envEl = document.getElementById("envTrigger");
+    envEl.addEventListener("click", openIt);
+    envEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openIt();
+      }
+    });
     document.getElementById("openEnvBtn").addEventListener("click", openIt);
   } else if (state.page === "puzzle") {
     const imgSrc = (state.data.photos[0] && state.data.photos[0].src) || DEFAULT_DATA.photos[0].src;
@@ -3980,6 +4019,52 @@ document.getElementById("ambienceBtn").addEventListener("click", () => {
   initAmbient();
   chime(587.33);
 });
+
+const moreMenuBtn = document.getElementById("moreMenuBtn");
+const moreMenuDropdown = document.getElementById("moreMenuDropdown");
+const resetCacheBtn = document.getElementById("resetCacheBtn");
+
+function closeMoreMenu() {
+  if (moreMenuDropdown) moreMenuDropdown.classList.remove("open");
+  if (moreMenuBtn) moreMenuBtn.setAttribute("aria-expanded", "false");
+}
+
+if (moreMenuBtn && moreMenuDropdown) {
+  moreMenuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = moreMenuDropdown.classList.toggle("open");
+    moreMenuBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  document.addEventListener("click", (e) => {
+    if (!moreMenuDropdown.contains(e.target) && e.target !== moreMenuBtn) closeMoreMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMoreMenu();
+  });
+}
+
+if (resetCacheBtn) {
+  resetCacheBtn.addEventListener("click", async () => {
+    closeMoreMenu();
+    const ok = window.confirm("Reset semua cache dan data tersimpan di browser ini? Pengaturan akan kembali ke bawaan.");
+    if (!ok) return;
+    try { localStorage.clear(); } catch {}
+    try { sessionStorage.clear(); } catch {}
+    try {
+      if ("caches" in window && caches.keys) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+    } catch {}
+    try {
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    } catch {}
+    showToast("Cache & data tersimpan berhasil direset!");
+    setTimeout(() => window.location.reload(), 450);
+  });
+}
 
 window.onload = () => {
   initAmbient();
