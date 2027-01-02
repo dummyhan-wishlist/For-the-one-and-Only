@@ -1,14 +1,21 @@
-# For the one and Only — The Letter 2027 (Modular Edition)
+# The Letter 2027 — Modular Edition (v12.4)
 
-Struktur kode yang sudah dipisah rapi agar mudah diedit, dirawat, dan di-deploy ke **GitHub Pages** (`https://dummyhan-wishlist.github.io/For-the-one-and-Only/`).
+Struktur proyek yang sudah dipisah antara HTML, CSS, JavaScript, dan aset media agar mudah diedit serta langsung siap di-deploy ke GitHub Pages.
 
-## Struktur File
-- `index.html` — Struktur halaman utama & modal (Studio + Penerima + QR)
-- `styles.css` — Seluruh gaya visual, tema (Burgundy, Senja, Lavender), responsif HP/desktop, dan animasi latar
-- `app.js` — Logika interaktif Studio Buket 4 langkah, Scrapbook Polaroid, Mode LDR/Non-LDR, audio latar, dan QR terkompresi (`#giftz=`)
-- `assets/` — 34 file aset teroptimasi (16 tangkai bunga cat air, 8 kepala bunga jatuh tanpa tangkai, 3 bungkus 2-lapis, 3 foto kenangan, dan audio `wave to earth — love.`)
+## Struktur Folder
+- `index.html` — Halaman utama (hanya struktur HTML & tautan ke CSS/JS)
+- `css/style.css` — Seluruh gaya tampilan, 6 tema warna, responsif mobile, dan animasi
+- `js/assets.js` — Daftar path relatif seluruh gambar & musik latar
+- `js/app.js` — Seluruh logika Studio 7 tab, buket interaktif, pembuka kado, dan mode Preview
+- `assets/`
+  - `audio/` — Musik latar (`wave-to-earth-love.m4a`)
+  - `falling/` — 8 kelopak bunga jatuh
+  - `flowers/` — 20 ilustrasi bunga & daun transparan
+  - `wrappers/` — 6 bungkus buket (lapisan belakang & depan)
+  - `openers/` — 9 ilustrasi tipe pembuka (termasuk Koper LDR, Botol Pesan, Buku Harian, Kaset Mixtape)
+  - `photos/` — 3 foto kenangan bawaan
 
-## Cara Deploy ke GitHub Pages
-1. Ekstrak `for_the_one_and_only_modular.zip`.
-2. Unggah `index.html`, `styles.css`, `app.js`, dan folder `assets/` ke repository `dummyhan-wishlist/For-the-one-and-Only` (branch `main`).
-3. Buka `https://dummyhan-wishlist.github.io/For-the-one-and-Only/` untuk Studio, atau bagikan QR / `#kado` / `#giftz=...` ke pasangan.
+## Cara Menjalankan
+1. Ekstrak seluruh isi ZIP dengan mempertahankan struktur folder.
+2. Untuk menguji di komputer, jalankan server lokal (mis. `npx serve .` atau `python3 -m http.server 8000`) lalu buka `http://localhost:8000`.
+3. Untuk GitHub Pages, cukup unggah seluruh folder ini ke branch `main` repositori kamu.
