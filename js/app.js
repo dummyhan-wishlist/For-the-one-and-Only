@@ -1362,6 +1362,55 @@ function renderEditorStudio() {
                 <button type="button" data-challenge="stars" class="seg-btn ${state.data.challengeMode === "stars" ? "active" : ""}">Konstelasi</button>
                 <button type="button" data-challenge="cinema" class="seg-btn ${state.data.challengeMode === "cinema" ? "active" : ""}">Bioskop</button>
               </div>
+              ${(() => {
+                const ch = state.data.challengeMode || "puzzle";
+                const photo0 = (state.data.photos && state.data.photos[0] && state.data.photos[0].src) || DEFAULT_DATA.photos[0].src;
+                if (ch === "stars") {
+                  return `<div class="challenge-mini-preview" data-mode="stars">
+                    <div class="cmp-thumb cmp-thumb-stars" aria-hidden="true">
+                      <svg viewBox="0 0 80 72" width="100%" height="100%">
+                        <polyline points="40,56 18,34 26,18 40,26 54,18 62,34 40,56" fill="none" stroke="#f6d591" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.88" />
+                        <circle cx="40" cy="56" r="3.4" fill="#fff2cc" />
+                        <circle cx="18" cy="34" r="3.2" fill="#f6d591" />
+                        <circle cx="26" cy="18" r="3.2" fill="#f6d591" />
+                        <circle cx="40" cy="26" r="3.4" fill="#fff2cc" />
+                        <circle cx="54" cy="18" r="3.2" fill="#f6d591" />
+                        <circle cx="62" cy="34" r="3.2" fill="#f6d591" />
+                      </svg>
+                    </div>
+                    <div class="cmp-info">
+                      <div class="cmp-title">Konstelasi Hati (5 Bintang)</div>
+                      <div class="cmp-desc">Penerima menghubungkan 5 bintang bercahaya hingga membentuk hati &amp; membuka surat.</div>
+                      <button id="testChallengeBtn" type="button" class="cmp-try-btn">Uji di Preview →</button>
+                    </div>
+                  </div>`;
+                }
+                if (ch === "cinema") {
+                  return `<div class="challenge-mini-preview" data-mode="cinema">
+                    <div class="cmp-thumb cmp-thumb-cinema" aria-hidden="true">
+                      <div class="cmp-cin-curtain l"></div>
+                      <div class="cmp-cin-curtain r"></div>
+                      <div class="cmp-cin-screen">✦</div>
+                      <div class="cmp-cin-ticket">TIKET VIP</div>
+                    </div>
+                    <div class="cmp-info">
+                      <div class="cmp-title">Midnight Cinema &amp; Tiket</div>
+                      <div class="cmp-desc">Pilih camilan nonton lalu sobek tiket VIP untuk membuka tirai beludru bioskop.</div>
+                      <button id="testChallengeBtn" type="button" class="cmp-try-btn">Uji di Preview →</button>
+                    </div>
+                  </div>`;
+                }
+                return `<div class="challenge-mini-preview" data-mode="puzzle">
+                  <div class="cmp-thumb cmp-thumb-puzzle" aria-hidden="true">
+                    ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<span class="cmp-pz-cell ${i === 4 ? "hi" : ""}" style="background-image:url('${esc(photo0)}');background-position:${(i % 3) * 50}% ${Math.floor(i / 3) * 50}%;"></span>`).join("")}
+                  </div>
+                  <div class="cmp-info">
+                    <div class="cmp-title">Puzzle Foto Kenangan 3×3</div>
+                    <div class="cmp-desc">Penerima menukar kepingan foto pertama kalian hingga utuh sebelum surat terbuka.</div>
+                    <button id="testChallengeBtn" type="button" class="cmp-try-btn">Uji di Preview →</button>
+                  </div>
+                </div>`;
+              })()}
             </div>
 
             <div id="liveOpenerPreview" class="live-opener-stage" title="Ketuk untuk uji animasi buka">
@@ -1979,6 +2028,19 @@ function renderEditorStudio() {
         saveData(); chime(659.25); render();
       });
     });
+    const testChBtn = document.getElementById("testChallengeBtn");
+    if (testChBtn) {
+      testChBtn.addEventListener("click", () => {
+        state.mode = "preview";
+        state.pinUnlocked = true;
+        state.starsConnected = 0;
+        state.cinemaTorn = false;
+        state.puzzleSolved = false;
+        state.page = "puzzle";
+        chime(659.25);
+        render();
+      });
+    }
     stage.querySelectorAll("[data-pintog]").forEach((b) => {
       b.addEventListener("click", () => {
         state.data.pinEnabled = b.dataset.pintog === "on";
@@ -2586,12 +2648,12 @@ function renderRecipientPage() {
     }
 
     stage.innerHTML = `
-      <div style="text-align:center;">
-        <div style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">${({ shippingbox: "Paket Ekspedisi • Fragile", parcel: "Paket Cinta Tiba", giftbox: "Kado Spesial Untukmu", suitcase: "Kiriman Jarak Jauh • LDR", bottle: "Pesan Dari Seberang", diary: "Jurnal Kenangan Kita", cassette: "Mixtape Spesial • Side A", locket: "Our Little Universe • Liontin" }[op] || "Sebuah Surat Untukmu")}</div>
-        <h1 class="font-serif" style="font-size:38px;font-weight:600;margin:0 0 6px;color:var(--paper);line-height:1.1;">Untuk ${esc(state.data.recipient)}</h1>
-        <p style="font-size:13px;color:rgba(251,242,230,0.78);margin:0 0 22px;">${subLabel}</p>
-        ${openerHtml}
-        <button id="openEnvBtn" type="button" class="pill-btn pill-gold" style="padding:11px 26px;font-size:13px;">${btnLabel}</button>
+      <div class="recipient-opener-stage">
+        <div class="ros-kicker">${({ shippingbox: "Paket Ekspedisi • Fragile", parcel: "Paket Cinta Tiba", giftbox: "Kado Spesial Untukmu", suitcase: "Kiriman Jarak Jauh • LDR", bottle: "Pesan Dari Seberang", diary: "Jurnal Kenangan Kita", cassette: "Mixtape Spesial • Side A", locket: "Our Little Universe • Liontin" }[op] || "Sebuah Surat Untukmu")}</div>
+        <h1 class="font-serif ros-title">Untuk ${esc(state.data.recipient)}</h1>
+        <p class="ros-sub">${subLabel}</p>
+        <div class="ros-visual">${openerHtml}</div>
+        <button id="openEnvBtn" type="button" class="pill-btn pill-gold ros-cta">${btnLabel}</button>
       </div>
     `;
     const openIt = () => {
@@ -3846,18 +3908,25 @@ function openHeartbeatModal() {
   document.getElementById("heartbeatModal").classList.add("open");
   chime(523.25);
 }
-document.getElementById("hbHeartBtn").addEventListener("click", () => {
+document.getElementById("hbHeartBtn").addEventListener("click", (ev) => {
+  const btn = ev.currentTarget;
   const next = getHugCount() + 1;
   setHugCount(next);
   updateHeartbeatUi();
   chime(523.25 + Math.min(260, (next % 6) * 44));
   try { if (navigator.vibrate) navigator.vibrate([25, 45, 25]); } catch (e) {}
-  const stg = document.getElementById("hbStage");
-  if (stg) {
+  if (btn) {
+    btn.classList.remove("is-tapped");
+    void btn.offsetWidth;
+    btn.classList.add("is-tapped");
+  }
+  const hub = document.getElementById("hbHeartHub") || document.getElementById("hbStage");
+  if (hub) {
     const ring = document.createElement("span");
     ring.className = "hb-ring pulse";
-    stg.appendChild(ring);
-    setTimeout(() => ring.remove(), 920);
+    ring.setAttribute("aria-hidden", "true");
+    hub.appendChild(ring);
+    setTimeout(() => ring.remove(), 980);
   }
 });
 document.getElementById("hbResetBtn").addEventListener("click", () => {

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <link rel="stylesheet" href="css/style.css?v=13.0" />
+  <link rel="stylesheet" href="css/style.css?v=13.1" />
 </head>
 <body data-theme="burgundy">
   <!-- Ambient Candlelit Bokeh + 6 Gentle Falling Petals -->
@@ -166,11 +166,15 @@
       <h3 class="card-title" style="font-size:24px;">Detak Rindu</h3>
       <p class="card-sub" style="margin-bottom:12px;">Ketuk hati di bawah kapan pun kamu kangen untuk mengirim pelukan jarak jauh.</p>
       <div id="hbStage" class="hb-stage">
-        <button id="hbHeartBtn" type="button" class="hb-heart-btn" aria-label="Kirim Pelukan">
-          <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        </button>
+        <div id="hbHeartHub" class="hb-heart-hub">
+          <span class="hb-ambient-ring r1" aria-hidden="true"></span>
+          <span class="hb-ambient-ring r2" aria-hidden="true"></span>
+          <button id="hbHeartBtn" type="button" class="hb-heart-btn" aria-label="Kirim Pelukan">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+        </div>
         <div id="hbCountPill" class="hb-count-pill">Pelukan terkirim: 0</div>
-        <div id="hbStatusMsg" style="font-size:11px;color:var(--sub);margin-top:6px;">Ketuk berkali-kali untuk mengirim lebih banyak pelukan.</div>
+        <div id="hbStatusMsg" class="hb-status-msg">Ketuk berkali-kali untuk mengirim lebih banyak pelukan.</div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button id="hbResetBtn" type="button" class="pill-btn pill-ghost-light" style="padding:9px;font-size:11.5px;">Reset Hitungan</button>
@@ -301,9 +305,9 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="js/assets.js?v=13.0"></script>
-  <script src="js/openers.js?v=13.0"></script>
-  <script src="js/experiences.js?v=13.0"></script>
-  <script src="js/app.js?v=13.0"></script>
+  <script src="js/assets.js?v=13.1"></script>
+  <script src="js/openers.js?v=13.1"></script>
+  <script src="js/experiences.js?v=13.1"></script>
+  <script src="js/app.js?v=13.1"></script>
 </body>
 </html>
